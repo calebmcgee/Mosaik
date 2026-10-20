@@ -57,7 +57,9 @@ async function logout(req, res, next){
         if(err){
             return next(err);
         }
-        res.redirect('/');
+        return res.status(200).json({
+            authenticated: false
+        })
     })
 }
 /* SIGNUP */

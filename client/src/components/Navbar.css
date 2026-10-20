@@ -24,9 +24,22 @@
 .navbar a:hover {
     background-color: grey;
 }
+.navbar button:hover {
+    background-color: grey;
+}
 
 .navbar {
     width: 1fr;
+}
+
+.navbar button {
+    background-color: inherit;
+    border: none;
+    display: block;
+    padding: 30px 80px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: black;
 }
 
 .active-navbar-link {

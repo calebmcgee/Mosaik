@@ -24,7 +24,6 @@ function LoginForm() {
             });
 
             const data = await response.json();
-            console.log("Data Received" + data);
 
             if (!response.ok) {
                 setError(data.message || 'Login failed') ;
