@@ -17,16 +17,18 @@ app.use(express.static(assetsPath));
 app.set("views", path.join(__dirname, "/views"));
 app.set("view engine", "ejs");
 
+// Replace cats with a .env secret later
 app.use(session({ secret: "cats", resave: false, saveUninitialized: false}));
+app.use(passport.initialize());
 app.use(passport.session());
 app.use(express.urlencoded({extended: true}));
 app.use(express.json());
 
 
-app.use("/", loginRouter);
-app.use("/home", homeRouter);
-app.use("/profile", profileRouter);
-app.use("/users", usersRouter);
+app.use("/api", loginRouter);
+app.use("/api/home", homeRouter);
+app.use("/api/profile", profileRouter);
+app.use("/api/users", usersRouter);
 
 
 app.listen(PORT, (err) => {

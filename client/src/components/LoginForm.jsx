@@ -23,16 +23,17 @@ function LoginForm() {
                 body: JSON.stringify({ email, password })
             });
 
-            const data = response.json();
+            const data = await response.json();
+            console.log("Data Received" + data);
 
             if (!response.ok) {
-                setError(data.msg || 'Login failed') ;
+                setError(data.message || 'Login failed') ;
                 return;
             }
-            navigate('/home');
+            navigate('/Home');
 
         } catch(err) {
-            setError('Error, try again.')
+            setError(err + 'Error, try again.')
         }
 
 
@@ -55,8 +56,6 @@ function LoginForm() {
 
             <button type="submit">Login</button>
         </form>
-
-
     )
 }
 

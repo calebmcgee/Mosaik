@@ -3,8 +3,6 @@ const { renderLogin, postLogin, logout, postSignUp } = require('../controllers/l
 const loginRouter = Router();
 const { checkAuth } = require('../middleware/checkAuth'); 
 
-loginRouter.get("/", renderLogin);
-
 loginRouter.post("/login", postLogin);
 
 loginRouter.post("/logout", logout);

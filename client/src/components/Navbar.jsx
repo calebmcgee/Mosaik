@@ -10,7 +10,7 @@ function Navbar() {
                 <li><a href="#" onClick={()=> setActive(2)} className={active == 2 ? 'active-navbar-link' : null}>Users</a></li>
                 <li><a href="#" onClick={()=> setActive(3)} className={active == 3 ? 'active-navbar-link' : null}>Profile</a></li>
                 <li><a href="#" onClick={()=> setActive(4)} className={active == 4 ? 'active-navbar-link' : null}>Create</a></li>
-                <li><a href="#" onClick={()=> setActive(5)} className={active == 5 ? 'active-navbar-link' : null}>Settings</a></li>
+                <li><a href="#" onClick={()=> setActive(5)} className={active == 5 ? 'active-navbar-link' : null}>Logout</a></li>
             </ul> 
         </nav>
     )

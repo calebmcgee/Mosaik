@@ -5,15 +5,15 @@ function SignUpForm() {
         <form>
             <h2>Sign Up</h2>
 
-            <label for="name">Name
+            <label htmlFor="name">Name
             <input type="text" name="name" id="name"/>
             </label>
 
-            <label for="email">Email
+            <label htmlFor="email">Email
             <input type="email" name="email" id="email"/>
             </label>
 
-            <label for="password">Password
+            <label htmlFor="password">Password
             <input type="password" name="password" id="password"/>
             </label>
             

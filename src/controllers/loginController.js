@@ -4,13 +4,6 @@ const passport = require('../config/passport');
 const bcrypt = require('bcryptjs');
 /* LOGIN */
 
-async function renderLogin(req, res){
-    res.render("login", { 
-                title: "Happening Now",
-                user: req.user,
-            });
-}
-
 const validateLogin = [
     body("email").trim()
     .notEmpty().withMessage(`Must enter email.`)
@@ -23,20 +16,38 @@ const validateLogin = [
 
 const postLogin = [
     validateLogin,
-    async (req, res, next) => {
+    (req, res, next) => {
         const errors = validationResult(req);
         if(!errors.isEmpty()){
-            return res.status(400).render("login", {
-                title: "Happening Now",
+            return res.status(400).json({
                 errors: errors.array()
             });
         }
-        next();
+        return next();
     },
-    passport.authenticate("local", {
-            successRedirect: '/home',
-            failureRedirect: '/'
-    })
+    (req, res, next) => {
+        passport.authenticate("local", (err, user, info) => {
+            if(err){
+                return next(err);
+            }
+            if(!user){
+                return res.status(401).json({
+                    authenticated: false,
+                    message: info ? info.message : 'Username or Password not Found'
+                })
+            }
+            req.logIn(user, function(err) {
+                if (err) {
+                    return next(err);
+                }
+
+                return res.status(200).json({ 
+                authenticated: true, 
+                user: { id: user.id, email: user.email } 
+                })
+            })
+        })(req, res, next);
+    }
 ];
 
 /* LOGOUT */
@@ -88,7 +99,6 @@ const postSignUp = [
 
 
 module.exports = {
-    renderLogin,
     postLogin,
     logout,
     postSignUp
