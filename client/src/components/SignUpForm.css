@@ -1,25 +1,25 @@
-form {
+.signup-form {
     display: flex;
     flex-direction: column;
     gap: 20px;
     width: 100%;
 }
 
-input {
+.signup-form input {
     padding: 5px 0px;
     border: none;
 }
 
-input{
+.signup-form input{
     border: none;
 }
 
-input:focus {
+.signup-form input:focus {
     outline: none;
     box-shadow: none;
 }
 
-label {
+.signup-form label {
     display: flex;
     flex-direction: column;
     

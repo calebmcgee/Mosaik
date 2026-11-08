@@ -1,7 +1,11 @@
 header {
     background-color: white;
-    height: 5vh;
+    height: 8vh;
     width: 100vw;
     border-bottom: 2px solid black;
     position: sticky;
+    padding: 0px 100px;
+
+    display: flex;
+    align-items: center;
 }

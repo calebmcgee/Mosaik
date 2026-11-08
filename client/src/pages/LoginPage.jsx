@@ -3,7 +3,7 @@ import LoginForm from '../components/LoginForm'
 import SignUpForm  from '../components/SignUpForm';
 import { useState } from 'react';
 
-function LoginPage() {
+export default function LoginPage() {
     const [isLogin, setIsLogin] = useState(true);
 
     function toggleForm(){
@@ -26,4 +26,3 @@ function LoginPage() {
     )
 }
 
-export default LoginPage;

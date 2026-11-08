@@ -1,6 +1,6 @@
 import './Post.css'
 
-function Post({ post }){
+export default function Post({ post }){
     return (
             <div className="post">
                 <div>
@@ -23,5 +23,3 @@ function Post({ post }){
             </div>
     )
 }
-
-export default Post;

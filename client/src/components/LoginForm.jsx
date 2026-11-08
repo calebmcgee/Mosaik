@@ -2,7 +2,7 @@ import './LoginForm.css'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-function LoginForm() {
+export default function LoginForm() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
@@ -29,18 +29,15 @@ function LoginForm() {
                 setError(data.message || 'Login failed') ;
                 return;
             }
-            navigate('/Home');
+            navigate('/home');
 
         } catch(err) {
             setError(err + 'Error, try again.')
         }
-
-
-
     }
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form className='login-form' onSubmit={handleSubmit}>
             <h2>Login</h2>
 
             <label htmlFor="email">Email
@@ -57,5 +54,3 @@ function LoginForm() {
         </form>
     )
 }
-
-export default LoginForm;

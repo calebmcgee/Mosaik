@@ -1,7 +1,7 @@
 import './Feed.css'
 import Post from './Post.jsx'
-function Feed({ posts }){
-    const postList = posts.map(post =><li key={post.id}><Post post={post}/></li>)
+export default function Feed({ posts }){
+    const postList = posts.map(post => <li key={post.id}><Post post={post}/></li>)
     return (
         <ul className='feed'>
             {postList}
@@ -9,5 +9,3 @@ function Feed({ posts }){
         </ul>
     )
 }
-
-export default Feed;

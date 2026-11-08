@@ -1,11 +1,9 @@
 import './SiteHeader.css'
 
-function SiteHeader(){
+export default function SiteHeader(){
     return (
         <header>
             <h1>Mosaik</h1>
         </header>
     )
 }
-
-export default SiteHeader;

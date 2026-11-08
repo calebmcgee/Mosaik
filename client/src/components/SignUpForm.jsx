@@ -1,8 +1,8 @@
 import './SignUpForm.css'
 
-function SignUpForm() {
+export default function SignUpForm() {
     return (
-        <form>
+        <form className='signup-form'>
             <h2>Sign Up</h2>
 
             <label htmlFor="name">Name
@@ -21,5 +21,3 @@ function SignUpForm() {
         </form>
     )
 }
-
-export default SignUpForm;
