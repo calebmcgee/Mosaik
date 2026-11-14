@@ -2,25 +2,28 @@ import './CreatePost.css'
 import AppLayout from '../layouts/AppLayout'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom';
+import useApi from '../hooks/useApi';
 
 export default function CreatePost(){
     const [ content, setContent ] = useState('');
     const [error, setError] = useState('');
     const navigate = useNavigate();
+    const apiFetch = useApi();
 
     async function handleCreate(event) {
         event.preventDefault();
         setError('');
 
         try {
-            const response = await fetch('/api/profile/create', {
+            const response = apiFetch('/api/profile/create', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                credentials: 'include',
                 body: JSON.stringify({ content })
             });
+
+            if(!response) return;
 
             const data = await response.json();
 

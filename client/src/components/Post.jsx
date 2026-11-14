@@ -1,6 +1,7 @@
 import './Post.css'
 
 export default function Post({ post }){
+    console.log(post);
     return (
             <div className="post">
                 <div>
@@ -8,16 +9,16 @@ export default function Post({ post }){
                 </div>
                 <div>
                     <div className="post-header">
-                        <p>{post.name}</p>
+                        <p>{post.author_name}</p>
                         <p>-</p>
-                        <p>{post.date}</p>
+                        <p>{new Date(post.created_at).toLocaleDateString()}</p>
                     </div>
                     <div className="post-content">
                         <p>{post.content}</p>
                     </div>
                     <div className="post-footer">
-                        <p>{post.likes}</p>
-                        <p>{post.comments}</p>
+                        <p>{"Likes: " + post.like_count}</p>
+                        <p>{"Comments: " + post.comment_count}</p>
                     </div>
                 </div>
             </div>
