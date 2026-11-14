@@ -15,12 +15,13 @@ export default function LoginPage() {
                 {isLogin ? <LoginForm /> : <SignUpForm />}
 
                 <span>
-                    {isLogin ? "Dont have an account?" : "Already have an account?"}
+                    {isLogin ? "Dont have an account? " : "Already have an account? "}
                     <button onClick={toggleForm}>{isLogin ? "Sign Up" : "Login"}</button>
                 </span>
             </div>
             <div>
                 <h1>Mosaik</h1>
+                <h2>A World Pieced by Perspectives</h2>
             </div>
         </div>
     )

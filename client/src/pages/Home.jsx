@@ -1,4 +1,3 @@
-//import { useState } from 'react'
 import AppLayout from '../layouts/AppLayout'
 import './Home.css'
 import Feed from '../components/Feed'
@@ -16,11 +15,11 @@ export default function Home() {
 
                 if(!response) return;
 
-                const data = await response.json();
-
-                if (!response.ok){
+                if(!response.ok){
                     throw new Error('Failed to fetch posts');
                 }
+
+                const data = await response.json();
 
                 setPosts(data);
             } catch(err) {
@@ -28,7 +27,7 @@ export default function Home() {
             }
         }
         getPosts();
-    },[]);
+    },[apiFetch]);
     
 
     return (

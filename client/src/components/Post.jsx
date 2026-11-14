@@ -1,7 +1,6 @@
 import './Post.css'
 
 export default function Post({ post }){
-    console.log(post);
     return (
             <div className="post">
                 <div>

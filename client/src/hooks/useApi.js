@@ -1,9 +1,10 @@
 import { useNavigate } from 'react-router-dom';
+import { useCallback } from 'react';
 
 export default function useApi(){
     const navigate = useNavigate();
 
-    async function apiFetch(url, options = {}) {
+    const apiFetch = useCallback(async (url, options = {}) => {
         const response = await fetch(url, {
             credentials: 'include',
             ...options
@@ -15,6 +16,6 @@ export default function useApi(){
         }
 
         return response;
-    }
+    }, [navigate]);
     return apiFetch;
 }
