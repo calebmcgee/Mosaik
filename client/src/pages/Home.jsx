@@ -2,15 +2,39 @@
 import AppLayout from '../layouts/AppLayout'
 import './Home.css'
 import Feed from '../components/Feed'
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export default function Home() {
-    const posts = [
-        {id:1, name: 'Jordan', date: 1, content: 'Hello', likes:5, comments: 2},
-        {id:2, name: 'Mike', date: 1, content: 'Wassup', likes:10, comments: 4},
-        {id:3, name: 'Kay', date: 1, content: 'Yo twin', likes:15, comments: 6},
+    const [posts, setPosts] = useState([]);
+    const navigate = useNavigate();
+    
+    useEffect(()=>{
+        async function getPosts() {
+            try {
+                const response = await fetch('/api/home/posts', {
+                    credentials: 'include'
+                });
+                
+                if (response.status === 401) {
+                    navigate('/');
+                    return null;
+                }
 
+                const data = await response.json();
 
-    ];
+                if (!response.ok){
+                    throw new Error('Failed to fetch posts');
+                }
+                setPosts(data);
+            } catch(err) {
+                console.log(err);
+            }
+        }
+        getPosts();
+        console.log(posts);
+    },[]);
+    
 
     return (
         <AppLayout>

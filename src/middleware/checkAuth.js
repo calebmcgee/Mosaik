@@ -3,7 +3,9 @@ const checkAuth = async (req, res, next) => {
         res.locals.currentUser = req.user;
         return next();
     }
-    res.redirect('/');
+    return res.status(401).json({
+        message: 'Not authenticated'
+    })
 }
 
 module.exports = { checkAuth };

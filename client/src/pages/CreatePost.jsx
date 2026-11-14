@@ -10,7 +10,29 @@ export default function CreatePost(){
 
     async function handleCreate(event) {
         event.preventDefault();
+        setError('');
 
+        try {
+            const response = await fetch('/api/profile/create', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include',
+                body: JSON.stringify({ content })
+            });
+
+            const data = await response.json();
+
+            if(!response.ok){
+                setError(data.message || 'Failed to post');
+                return;
+            }
+            navigate('/profile');
+        } catch(err) {
+            setError(err + 'Error, try again');
+        }
+        
     }
     return (
         <AppLayout>

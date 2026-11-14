@@ -1,13 +1,9 @@
 const db = require('../db/queries');
 const { body, matchedData, validationResult } =require('express-validator');
 
-async function renderHome(req, res) {
+async function getPosts(req, res) {
     const posts = await db.getHomePosts(req.user.id);
-    res.render('home', {
-        title: 'Home',
-        user: req.user,
-        posts: posts
-    });
+    return res.json(posts);
 }
 
 async function toggleLike(req, res) {
@@ -50,7 +46,7 @@ async function renderPost(req, res) {
 }
 
 module.exports = {
-    renderHome,
+    getPosts,
     toggleLike,
     postComment,
     renderPost

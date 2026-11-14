@@ -1,11 +1,11 @@
 const { Router } = require('express');
-const { renderHome, toggleLike, postComment, renderPost } = require('../controllers/homeController');
+const { getPosts, toggleLike, postComment, renderPost } = require('../controllers/homeController');
 const { checkAuth } = require('../middleware/checkAuth');  
 
 const homeRouter = Router();
 homeRouter.use(checkAuth);
 
-homeRouter.get('/', renderHome);
+homeRouter.get('/posts', getPosts);
 
 homeRouter.post('/:postId/toggleLike', toggleLike);
 

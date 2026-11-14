@@ -12,6 +12,7 @@ async function renderProfile(req, res){
 const validatePost = [
     body('content').trim()
     .notEmpty().withMessage('Content cannot be empty.')
+    .isLength({max: 1000}).withMessage('Post must be less than 1000 characters.')
 ];
 
 const createPost = [
