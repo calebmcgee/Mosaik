@@ -9,8 +9,8 @@ export default function SignUpForm() {
             <input type="text" name="name" id="name"/>
             </label>
 
-            <label htmlFor="email">Email
-            <input type="email" name="email" id="email"/>
+            <label htmlFor="username">Username
+            <input type="username" name="username" id="username"/>
             </label>
 
             <label htmlFor="password">Password

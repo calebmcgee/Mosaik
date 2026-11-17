@@ -3,10 +3,10 @@ const gravatar = require(`gravatar`);
 
 /* USERS */
 //createUser
-async function createUser(name, email, password){
+async function createUser(firstname, lastname, userfirstname, lastname, password){
     await pool.query(`
-        INSERT INTO users (name, email, password) 
-        VALUES ($1, $2, $3)`, [name, email, password]
+        INSERT INTO users (first_name, last_name, username, password) 
+        VALUES ($1, $2, $3)`, [firstName, lastName, username, password]
     );
 }
 
@@ -15,8 +15,9 @@ async function getAllUsers(currentUser){
     const { rows } = await pool.query(`
         SELECT
             users.id,
-            users.name,
-            users.email
+            users.first_name,
+            users.last_name,
+            users.username
         FROM users
         WHERE users.id != $1
         `, [currentUser]
@@ -24,7 +25,7 @@ async function getAllUsers(currentUser){
 
     const users = rows;
     for (const user of users){
-        user.avatar = gravatar.url(user.email, {
+        user.avatar = gravatar.url(user.username, {
             d: "identicon"
         });
     }
@@ -33,14 +34,14 @@ async function getAllUsers(currentUser){
 }
 
 //getUser
-async function getUser(email){
+async function getUser(username){
     const { rows } = await pool.query(`
         SELECT * FROM users 
-        WHERE email = $1`, [email]
+        WHERE username = $1`, [username]
     );
 
     const user = rows[0];
-    user.avatar = gravatar.url(user.email, {
+    user.avatar = gravatar.url(user.username, {
         d: "identicon"
     });
 
@@ -55,7 +56,7 @@ async function getUserById(id) {
     );
 
     const user = rows[0];
-    user.avatar = gravatar.url(user.email, {
+    user.avatar = gravatar.url(user.username, {
         d: "identicon"
     });
 
@@ -66,8 +67,9 @@ async function getUserInfo(id) {
     const { rows } = await pool.query(`
         SELECT
             users.id,
-            users.name,
-            users.email,
+            users.first_name, 
+            users.last_name,
+            users.username,
             
             COUNT(DISTINCT followers.user_id)::int AS follower_count,
             COUNT(DISTINCT following.following_id)::int AS following_count,
@@ -83,11 +85,12 @@ async function getUserInfo(id) {
         WHERE users.id = $1
         GROUP BY
             users.id,
-            users.name`,[id]
+            users.first_name,
+            users.last_name`,[id]
     );
 
     const user = rows[0];
-    user.avatar = gravatar.url(user.email, {
+    user.avatar = gravatar.url(user.username, {
         d: "identicon"
     });
 
@@ -96,7 +99,7 @@ async function getUserInfo(id) {
 
 /*editUser
 
-async function editUser(id, email, password) {
+async function editUser(id, username, password) {
     
 }*/
 
@@ -185,8 +188,8 @@ async function getPost(postId, currentUser) {
             posts.created_at,
 
             users.id AS author_id,
-            users.name AS author_name,
-            users.email AS author_email,
+            users.first_name AS author_name,
+            users.username AS author_username,
 
             COUNT(DISTINCT post_likes.user_id)::int AS like_count,
             COUNT(DISTINCT comments.id)::int AS comment_count,
@@ -209,13 +212,13 @@ async function getPost(postId, currentUser) {
             posts.content,
             posts.created_at,
             users.id,
-            users.name,
-            users.email,
+            users.first_name,
+            users.username,
             user_like.user_id`,[postId, currentUser]
     );
 
     const post = rows[0];
-    post.author_avatar = gravatar.url(post.author_email, {
+    post.author_avatar = gravatar.url(post.author_username, {
         d: "identicon"
     });
 
@@ -230,8 +233,8 @@ async function getUserPosts(userId) {
             posts.created_at,
 
             users.id AS author_id,
-            users.name AS author_name,
-            users.email AS author_email,
+            users.first_name AS author_name,
+            users.username AS author_username,
 
             COUNT(DISTINCT post_likes.user_id)::int AS like_count,
             COUNT(DISTINCT comments.id)::int AS comment_count,
@@ -254,8 +257,8 @@ async function getUserPosts(userId) {
             posts.content,
             posts.created_at,
             users.id,
-            users.name,
-            users.email,
+            users.first_name,
+            users.username,
             user_like.user_id
 
         ORDER BY posts.created_at DESC`, [userId]
@@ -263,7 +266,7 @@ async function getUserPosts(userId) {
 
     const posts = rows;
     for (const post of posts){
-        post.author_avatar = gravatar.url(post.author_email, {
+        post.author_avatar = gravatar.url(post.author_username, {
             d: "identicon"
         });
     }
@@ -279,8 +282,8 @@ async function getHomePosts(userId) {
             posts.created_at,
 
             users.id AS author_id,
-            users.name AS author_name,
-            users.email AS author_email,
+            users.first_name AS author_name,
+            users.username AS author_username,
 
             COUNT(DISTINCT post_likes.user_id)::int AS like_count,
             COUNT(DISTINCT comments.id)::int AS comment_count,
@@ -301,8 +304,8 @@ async function getHomePosts(userId) {
             posts.content,
             posts.created_at,
             users.id,
-            users.name,
-            users.email,
+            users.first_name,
+            users.username,
             user_like.user_id
 
         ORDER BY posts.created_at DESC`, [userId]
@@ -310,7 +313,7 @@ async function getHomePosts(userId) {
 
     const posts = rows;
     for (const post of posts){
-        post.author_avatar = gravatar.url(post.author_email, {
+        post.author_avatar = gravatar.url(post.author_username, {
             d: "identicon"
         });
     }
@@ -359,8 +362,8 @@ async function getPostComments(postId, currentUser) {
             comments.created_at,
 
             users.id AS author_id,
-            users.name AS author_name,
-            users.email AS author_email,
+            users.first_name AS author_name,
+            users.username AS author_username,
 
             COUNT(DISTINCT comment_likes.user_id)::int AS like_count,
 
@@ -382,14 +385,14 @@ async function getPostComments(postId, currentUser) {
             comments.content,
             comments.created_at,
             users.id,
-            users.name,
-            users.email,
+            users.first_name,
+            users.username,
             user_like.user_id`, [postId, currentUser]
     );
 
     const comments = rows;
     for (const comment of comments){
-        comment.author_avatar = gravatar.url(comment.author_email, {
+        comment.author_avatar = gravatar.url(comment.author_username, {
             d: "identicon"
         });
     }

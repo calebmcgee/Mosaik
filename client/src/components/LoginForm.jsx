@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 export default function LoginForm() {
-    const [email, setEmail] = useState('');
+    const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const navigate = useNavigate();
@@ -20,13 +20,17 @@ export default function LoginForm() {
                     'Content-Type': 'application/json'
                 },
                 credentials: 'include',
-                body: JSON.stringify({ email, password })
+                body: JSON.stringify({ username, password })
             });
 
             const data = await response.json();
 
             if (!response.ok) {
-                setError(data.message || 'Login failed') ;
+                setError(
+                    Array.isArray(data.message)
+                    ? data.message.map(error => error.msg).join(' ')
+                    : data.message || 'Login failed'
+                );
                 return;
             }
             navigate('/home');
@@ -40,8 +44,8 @@ export default function LoginForm() {
         <form className='login-form' onSubmit={handleSubmit}>
             <h2>Login</h2>
 
-            <label htmlFor="email">Email
-                <input onChange={(event) => setEmail((event.target.value))} type="email" name="email" id="email"/>
+            <label htmlFor="username">Username
+                <input onChange={(event) => setUsername((event.target.value))} type="username" name="username" id="username"/>
             </label>
 
             <label htmlFor="password">Password

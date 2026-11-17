@@ -5,9 +5,8 @@ const bcrypt = require('bcryptjs');
 /* LOGIN */
 
 const validateLogin = [
-    body("email").trim()
-    .notEmpty().withMessage(`Must enter email.`)
-    .isEmail().withMessage(`Must be valid email format.`),
+    body("username").trim()
+    .notEmpty().withMessage(`Must enter username.`),
     body("password").trim()
     .notEmpty().withMessage(`Must enter password.`)
 ];
@@ -20,21 +19,22 @@ const postLogin = [
         const errors = validationResult(req);
         if(!errors.isEmpty()){
             return res.status(400).json({
-                errors: errors.array()
+                message: errors.array()
             });
         }
         return next();
     },
     (req, res, next) => {
         passport.authenticate("local", (err, user, info) => {
-            if(err){
+            if(err){ 
                 return next(err);
             }
-            if(!user){
+
+            if (!user) {
                 return res.status(401).json({
                     authenticated: false,
-                    message: info ? info.message : 'Username or Password not Found'
-                })
+                    message: info.message
+                });
             }
             req.logIn(user, function(err) {
                 if (err) {
@@ -43,7 +43,7 @@ const postLogin = [
 
                 return res.status(200).json({ 
                 authenticated: true, 
-                user: { id: user.id, email: user.email } 
+                user: { id: user.id, username: user.username } 
                 })
             })
         })(req, res, next);
@@ -65,12 +65,15 @@ async function logout(req, res, next){
 /* SIGNUP */
 
 const validateSignUp = [
-    body('name').trim()
-    .notEmpty().withMessage(`Must enter name.`)
+    body('firstName').trim()
+    .notEmpty().withMessage(`Must enter first name.`)
     .isAlpha().withMessage(`Must only contain letters.`),
-    body("email").trim()
-    .notEmpty().withMessage(`Must enter email.`)
-    .isEmail().withMessage(`Must be valid email format.`),
+    body('lastName').trim()
+    .notEmpty().withMessage(`Must enter last name.`)
+    .isAlpha().withMessage(`Must only contain letters.`),
+    body("username").trim()
+    .notEmpty().withMessage(`Must enter username.`)
+    .isLength({min: 4, max: 16}).withMessage(`Username must be between 4-16 characters.`),
     body("password").trim()
     .notEmpty().withMessage(`Must enter password.`)
     .isLength({min: 8, max: 20}).withMessage(`Password must be between 8-20 characters.`)
@@ -89,9 +92,9 @@ const postSignUp = [
             });
         }
         try {
-            const { name, email, password } = matchedData(req);
+            const { firstName, lastName, username, password } = matchedData(req);
             const hashedPassword = await bcrypt.hash(password, 10);
-            await db.createUser(name, email, hashedPassword);
+            await db.createUser(firstName, lastName, username, hashedPassword);
             res.redirect("/");
         } catch (err) {
             next(err);
