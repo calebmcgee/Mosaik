@@ -1,27 +1,59 @@
 const db = require('../db/queries');
+const { body, validationResult, matchedData } = require('express-validator');
 
 async function getUsers(req, res) {
     const users = await db.getAllUsers(req.user.id)
     return res.json(users);
 }
 
-async function renderUser(req, res){
-    res.render('user', { 
-        title: 'user',
-        user: await db.getUserInfo(req.params.userId),
-        userPosts: await db.getUserPosts(req.params.userId)
-    });
-} 
+async function getUser(req, res){
+    const user = await db.getUserInfo(req.params.userId);
+    return res.json(user);
 
-async function toggleFollow(req, res) {
-    const followerId = req.user.id;
-    const followingId = req.params.userId;
-    await db.toggleFollow(followerId, followingId);
-    res.redirect('/users/' + followingId);
+
 }
+
+const validateCreateUser = [
+    body('firstName').trim()
+    .notEmpty().withMessage(`Must enter first name.`)
+    .isAlpha().withMessage(`Must only contain letters.`),
+    body('lastName').trim()
+    .notEmpty().withMessage(`Must enter last name.`)
+    .isAlpha().withMessage(`Must only contain letters.`),
+    body("username").trim()
+    .notEmpty().withMessage(`Must enter username.`)
+    .isLength({min: 4, max: 16}).withMessage(`Username must be between 4-16 characters.`),
+    body("password").trim()
+    .notEmpty().withMessage(`Must enter password.`)
+    .isLength({min: 8, max: 20}).withMessage(`Password must be between 8-20 characters.`)
+    .matches(/[A-Z]/).withMessage("Password must include uppercase character.")
+    .matches(/[^A-Za-z0-9]/).withMessage("Password must include special character.")
+];
+
+const postCreateUser = [
+    validateCreateUser,
+    async (req, res, next) => {
+        const errors = validationResult(req);
+        if (!errors.isEmpty()){
+                return res.status(400).render("login", {
+                title: "Happening Now",
+                errors: errors.array()
+            });
+        }
+        try {
+            const { firstName, lastName, username, password } = matchedData(req);
+            const hashedPassword = await bcrypt.hash(password, 10);
+            await db.createUser(firstName, lastName, username, hashedPassword);
+            res.redirect("/");
+        } catch (err) {
+            next(err);
+        }
+
+}];
+
 
 module.exports = {
     getUsers,
-    renderUser,
-    toggleFollow
+    getUser,
+    postCreateUser
 }

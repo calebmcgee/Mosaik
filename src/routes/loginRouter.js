@@ -1,7 +1,7 @@
 const { Router } = require('express');
 const { postLogin, logout, postSignUp } = require('../controllers/loginController');
+
 const loginRouter = Router();
-const { checkAuth } = require('../middleware/checkAuth'); 
 
 loginRouter.post("/login", postLogin);
 

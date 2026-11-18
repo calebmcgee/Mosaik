@@ -1,14 +1,14 @@
 const { Router } = require('express');
 const { checkAuth } = require('../middleware/checkAuth');
-const { getUsers, renderUser, toggleFollow } = require('../controllers/usersController');
+const { getUsers, getUser, createUser } = require('../controllers/usersController');
 
 const usersRouter = Router();
+
 usersRouter.use(checkAuth);
 
-usersRouter.get('/', getUsers);
+usersRouter.get('/users', getUsers);
 
-usersRouter.get('/:userId', renderUser);
+usersRouter.get('/users/:userid', getUser);
 
-usersRouter.get('/:userId/toggleFollow', toggleFollow);
 
 module.exports = usersRouter;

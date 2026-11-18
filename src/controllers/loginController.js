@@ -2,7 +2,8 @@ const {body, validationResult, matchedData} = require("express-validator");
 const db = require('../db/queries');
 const passport = require('../config/passport');
 const bcrypt = require('bcryptjs');
-/* LOGIN */
+
+// Login
 
 const validateLogin = [
     body("username").trim()
@@ -10,7 +11,6 @@ const validateLogin = [
     body("password").trim()
     .notEmpty().withMessage(`Must enter password.`)
 ];
-
 
 
 const postLogin = [
@@ -50,7 +50,7 @@ const postLogin = [
     }
 ];
 
-/* LOGOUT */
+// Logout
 
 async function logout(req, res, next){
     req.logout((err)=>{
@@ -62,7 +62,8 @@ async function logout(req, res, next){
         })
     })
 }
-/* SIGNUP */
+
+// Sign Up
 
 const validateSignUp = [
     body('firstName').trim()

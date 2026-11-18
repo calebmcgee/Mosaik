@@ -5,9 +5,11 @@ const session = require('express-session');
 const passport = require('./config/passport');
 
 const loginRouter = require('./routes/loginRouter');
-const homeRouter = require('./routes/homeRouter');
-const profileRouter = require('./routes/profileRouter');
+const postsRouter = require('./routes/relationsRouter');
 const usersRouter = require('./routes/usersRouter');
+const commentsRouter = require('./routes/commentsRouter');
+const relationsRouter = require('./routes/relationsRouter');
+
 
 const app = express();
 const PORT = 3000;
@@ -26,9 +28,10 @@ app.use(express.json());
 
 
 app.use("/api", loginRouter);
-app.use("/api/home", homeRouter);
-app.use("/api/profile", profileRouter);
+app.use("/api/posts", postsRouter);
 app.use("/api/users", usersRouter);
+app.use("/api/comments", commentsRouter);
+app.use("/api/relations", relationsRouter);
 
 
 app.listen(PORT, (err) => {

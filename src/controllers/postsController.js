@@ -1,13 +1,10 @@
 const db = require('../db/queries');
 const { body, validationResult, matchedData } = require('express-validator');
 
-async function renderProfile(req, res){
-    res.render('profile', { 
-        title: 'profile',
-        user : await db.getUserInfo(req.user.id),
-        userPosts: await db.getUserPosts(req.user.id)
-    });
-}   
+async function getPosts(req, res) {
+    const posts = await db.getHomePosts(req.user.id);
+    return res.json(posts);
+}
 
 const validatePost = [
     body('content').trim()
@@ -33,6 +30,6 @@ const createPost = [
 }];
 
 module.exports = {
-    renderProfile,
+    getPosts,
     createPost
 }

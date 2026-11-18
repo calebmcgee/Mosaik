@@ -1,16 +1,5 @@
 const db = require('../db/queries');
-const { body, matchedData, validationResult } =require('express-validator');
-
-async function getPosts(req, res) {
-    const posts = await db.getHomePosts(req.user.id);
-    return res.json(posts);
-}
-
-async function toggleLike(req, res) {
-    const postId = req.params.postId;
-    await db.togglePostLike(req.user.id, postId);
-    res.redirect('/home');
-}
+const { body, matchedData, validationResult} = require('express-validator');
 
 const validateComment = [
     body('content').trim()
@@ -33,21 +22,8 @@ const postComment = [
         const postId = req.params.postId;
         await db.createComment(req.user.id, postId, content);
         res.redirect('/home/posts/' + postId);
-}]
-
-async function renderPost(req, res) {
-    const postId = req.params.postId;
-
-    res.render('post', {
-        title: 'post',
-        post: await db.getPost(postId, req.user.id),
-        comments: await db.getPostComments(postId, req.user.id)
-    });
-}
+}];
 
 module.exports = {
-    getPosts,
-    toggleLike,
-    postComment,
-    renderPost
-};
+    postComment
+}
