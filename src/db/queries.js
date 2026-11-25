@@ -17,9 +17,16 @@ async function getAllUsers(currentUser){
             users.id,
             users.first_name,
             users.last_name,
-            users.username
+            users.username,
+
+            COUNT(DISTINCT followers.user_id)::int AS follower_count
         FROM users
-        WHERE users.id != $1
+        LEFT JOIN follows followers
+            ON users.id = followers.following_id
+        WHERE 
+            users.id != $1
+        GROUP BY
+            users.id
         `, [currentUser]
     );
 
@@ -84,9 +91,7 @@ async function getUserInfo(id) {
             ON users.id = posts.author_id
         WHERE users.id = $1
         GROUP BY
-            users.id,
-            users.first_name,
-            users.last_name`,[id]
+            users.id`,[id]
     );
 
     const user = rows[0];

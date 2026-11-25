@@ -2,7 +2,7 @@ const db = require('../db/queries');
 const { body, validationResult, matchedData } = require('express-validator');
 
 async function getUsers(req, res) {
-    const users = await db.getAllUsers(req.user.id)
+    const users = await db.getAllUsers(req.user.id);
     return res.json(users);
 }
 
