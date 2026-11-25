@@ -51,8 +51,6 @@ async function seedUsers() {
         console.log('Users Seeded.');
     } catch(err) {
         console.error('Users Seeding Failed: ' + err)
-    } finally {
-        await pool.end();
     }
 }
 
@@ -69,8 +67,6 @@ async function seedPosts() {
         console.log('Posts Seeded.');
     } catch(err) {
         console.error('Posts Seeding Failed: ' + err)
-    } finally {
-        await pool.end();
     }
 }
 
@@ -88,8 +84,6 @@ async function seedComments() {
         console.log('Comments Seeded.');
     } catch(err) {
         console.error('Comments Seeding Failed: ' + err)
-    } finally {
-        await pool.end();
     }
 }
 
@@ -140,5 +134,14 @@ async function seedFollows() {
         console.error('Follows Seeding Failed: ' + err);
     }
 }
+async function seed(){
+    //await seedUsers();
+    //await seedPosts();
+    //await seedComments();
+    await seedPostLikes();
+    await seedCommentLikes();
+    //await seedFollows();
+    await pool.end();
+}
 
-seedUsers();
+seed();

@@ -9,8 +9,11 @@ async function getUsers(req, res) {
 async function getUser(req, res){
     const user = await db.getUserInfo(req.params.userId);
     return res.json(user);
+}
 
-
+async function getMe(req, res){
+    const user = await db.getUserInfo(req.user.id);
+    return res.json(user);
 }
 
 const validateCreateUser = [
@@ -55,5 +58,6 @@ const postCreateUser = [
 module.exports = {
     getUsers,
     getUser,
+    getMe,
     postCreateUser
 }

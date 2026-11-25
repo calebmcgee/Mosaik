@@ -76,12 +76,12 @@ async function getUserInfo(id) {
 
             COUNT(DISTINCT posts.id)::int AS post_count
         FROM users
-        LEFT JOIN user_following following
+        LEFT JOIN follows following
             ON users.id = following.user_id
-        LEFT JOIN user_following followers
+        LEFT JOIN follows followers
             ON users.id = followers.following_id
         LEFT JOIN posts
-            ON users.id = posts.author
+            ON users.id = posts.author_id
         WHERE users.id = $1
         GROUP BY
             users.id,
@@ -197,11 +197,11 @@ async function getPost(postId, currentUser) {
             (user_like.user_id IS NOT NULL) AS liked
         FROM posts
         JOIN users
-            ON users.id = posts.author
+            ON users.id = posts.author_id
         LEFT JOIN post_likes
             ON posts.id = post_likes.post_id
         LEFT JOIN comments
-            ON posts.id = comments.post
+            ON posts.id = comments.post_id
         LEFT JOIN post_likes user_like
             ON posts.id = user_like.post_id
             AND $2 = user_like.user_id
@@ -242,11 +242,11 @@ async function getUserPosts(userId) {
             (user_like.user_id IS NOT NULL) AS liked
         FROM posts
         JOIN users
-            ON users.id = posts.author
+            ON users.id = posts.author_id
         LEFT JOIN post_likes
             ON posts.id = post_likes.post_id
         LEFT JOIN comments
-            ON posts.id = comments.post
+            ON posts.id = comments.post_id
         LEFT JOIN post_likes user_like
             ON posts.id = user_like.post_id
             AND users.id = user_like.user_id
@@ -291,11 +291,11 @@ async function getHomePosts(userId) {
             (user_like.user_id IS NOT NULL) AS liked
         FROM posts
         JOIN users
-            ON posts.author = users.id
+            ON posts.author_id = users.id
         LEFT JOIN post_likes
             ON posts.id = post_likes.post_id
         LEFT JOIN comments
-            ON posts.id = comments.post
+            ON posts.id = comments.post_id
         LEFT JOIN post_likes user_like
             ON posts.id = user_like.post_id
             AND user_like.user_id = $1

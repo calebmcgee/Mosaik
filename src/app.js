@@ -5,7 +5,7 @@ const session = require('express-session');
 const passport = require('./config/passport');
 
 const loginRouter = require('./routes/loginRouter');
-const postsRouter = require('./routes/relationsRouter');
+const postsRouter = require('./routes/postsRouter');
 const usersRouter = require('./routes/usersRouter');
 const commentsRouter = require('./routes/commentsRouter');
 const relationsRouter = require('./routes/relationsRouter');

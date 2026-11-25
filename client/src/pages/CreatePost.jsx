@@ -42,7 +42,7 @@ export default function CreatePost(){
             <form className='create-post-form' onSubmit={handleCreate}>
                 <h1>Create Post</h1>
 
-                <label className='content' htmlFor="content">
+                <label htmlFor="content">
                     <input onChange={(event) => setContent(event.target.value)} type="text" name="content" id="content"/>
                 </label>
 

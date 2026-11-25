@@ -11,7 +11,7 @@ export default function Home() {
     useEffect(()=>{
         async function getPosts() {
             try {
-                const response = await apiFetch('/api/home/posts');
+                const response = await apiFetch('/api/posts');
 
                 if(!response) return;
 

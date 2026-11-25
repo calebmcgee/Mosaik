@@ -32,7 +32,7 @@ export default function Users() {
     return (
         <AppLayout>
             <form className='user-search-form'>
-                <label htmlFor="userSearch">Search User</label>
+                <label htmlFor="user-search">Search User</label>
                 <input type="text" name="user-search" id="user-search"/>
             
                 <button type="submit">Search</button>

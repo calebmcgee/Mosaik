@@ -1,10 +1,15 @@
 .app-layout {
     background-color: black;
-    display: grid;
-    grid-template-columns: 300px 1fr 240px;
     height: 92vh;
 
+    display: grid;
+    grid-template-columns: 300px 1fr 240px;
     gap: 2px;
+}
+
+.main-content {
+    overflow: hidden;
+    overflow-y: auto;
 }
 
 .app-layout > * {

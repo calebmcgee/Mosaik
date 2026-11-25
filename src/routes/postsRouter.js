@@ -1,12 +1,15 @@
 const { Router } = require('express');
 const { checkAuth } = require('../middleware/checkAuth');  
-const { getPosts, createPost } = require('../controllers/postsController');
+const { getPosts, getMyPosts } = require('../controllers/postsController');
 
 const postsRouter = Router();
 postsRouter.use(checkAuth);
 
-postsRouter.get('/posts', getPosts);
+postsRouter.get('/', getPosts);
 
-postsRouter.get('/posts/:postId', renderPost);
+postsRouter.get('/me', getMyPosts);
+
+
+
 
 module.exports = postsRouter;
