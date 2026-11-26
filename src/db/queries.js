@@ -102,12 +102,6 @@ async function getUserInfo(id) {
     return user;
 }
 
-/*editUser
-
-async function editUser(id, username, password) {
-    
-}*/
-
 /* FOLLOWING */
 
 async function followUser(userId, followingId) {

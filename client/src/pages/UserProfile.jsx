@@ -32,7 +32,7 @@ export default function UserProfile() {
         
         async function getMyPosts() {
             try {
-                const response = await apiFetch('/api/posts/me');
+                const response = await apiFetch('/api/users/me/posts');
 
                 if(!response) return;
 

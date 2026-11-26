@@ -1,7 +1,7 @@
 import './Feed.css'
-import Post from './Post.jsx'
+import PostCard from './PostCard.jsx'
 export default function Feed({ posts }){
-    const postList = posts.map(post => <li key={post.id}><Post post={post}/></li>)
+    const postList = posts.map(post => <li key={post.id}><PostCard post={post}/></li>)
     return (
         <ul className='feed'>
             {postList}

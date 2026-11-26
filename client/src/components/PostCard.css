@@ -1,27 +1,27 @@
-.post {
+.post-card {
     padding: 10px;
     display: grid;
     grid-template-columns: 100px 1fr;
 }
 
-.post-avatar {
+.post-card-avatar {
     height: 50px;
     width: 50px;
     border-radius: 10px;
 }
 
 
-.post-header{
+.post-card-header{
     display: flex;
     gap: 20px;
 
 }
 
-.post-content {
+.post-card-content {
     padding: 10px 0px;
 }
 
-.post-footer {
+.post-card-footer {
     display: flex;
     justify-content: space-around;
 }

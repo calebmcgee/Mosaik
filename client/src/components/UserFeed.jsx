@@ -1,8 +1,8 @@
 import './UserFeed.css'
-import User from './User'
+import UserCard from './UserCard'
 
 export default function UserFeed({ users }){
-    const userList = users.map((user)=> <li key={user.id}><User user={user}/></li>)
+    const userList = users.map((user)=> <li key={user.id}><UserCard user={user}/></li>)
     return (
         <ul className='user-feed'>
             { userList }

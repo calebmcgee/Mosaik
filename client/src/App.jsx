@@ -1,9 +1,11 @@
 import { Routes, Route } from 'react-router-dom'
 import Home from './pages/Home.jsx'
 import LoginPage from './pages/LoginPage.jsx'
-import UserProfile from './pages/UserProfile.jsx';
+import UserProfile from './pages/UserProfile.jsx'
 import Users from './pages/Users.jsx'
-import CreatePost from './pages/CreatePost.jsx';
+import CreatePost from './pages/CreatePost.jsx'
+import User from './pages/User.jsx'
+
 
 export default function App() {
 
@@ -14,6 +16,7 @@ export default function App() {
             <Route path='/users' element={<Users />} />
             <Route path='/profile' element={<UserProfile />} />
             <Route path='/create' element={<CreatePost />} />
+            <Route path='/users/:userId' element={<User />} />
         </Routes>
     )
 }

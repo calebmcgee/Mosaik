@@ -1,8 +1,14 @@
-.user {
+.user-card {
     background-color: white;
     padding: 20px;
 
     display: flex;
     align-items: center;
     gap: 10px;
+}
+
+.user-card-avatar {
+    height: 50px;
+    width: 50px;
+    border-radius: 10px;
 }
