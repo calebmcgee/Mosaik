@@ -58,10 +58,10 @@ export default function UserProfile() {
         <AppLayout>
             <div className="user-profile">
                 <div>
-                    <img className="user-profile-avatar" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeovjod_04Sdg1IteBevxVDjznQFdFP8YlU8znE2wjDQ&s=10" alt="PFP"></img>
+                    <img className="user-profile-avatar" src={user.avatar} alt="PFP"></img>
                 </div>
                 <div>
-                    <p>{user.first_name}</p>
+                    <p>{user.first_name + 1}</p>
                     <p>{user.username}</p>
                     <div className="user-profile-footer">
                         <p>{user.following_count} Following</p>

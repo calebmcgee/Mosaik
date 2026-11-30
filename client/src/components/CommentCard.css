@@ -1,0 +1,29 @@
+.comment-card {
+    text-decoration: none;
+    color: inherit;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: 100px 1fr;
+}
+
+.comment-card-avatar {
+    height: 50px;
+    width: 50px;
+    border-radius: 10px;
+}
+
+
+.comment-card-header{
+    display: flex;
+    gap: 20px;
+
+}
+
+.comment-card-content {
+    padding: 10px 0px;
+}
+
+.comment-card-footer {
+    display: flex;
+    justify-content: space-around;
+}

@@ -1,0 +1,15 @@
+.comment-feed {
+    background-color: black;
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.comment-feed li {
+    background-color: white;
+}
+
+.comment-feed-bottom {
+    text-align: center;
+}

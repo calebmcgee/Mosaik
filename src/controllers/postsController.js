@@ -6,6 +6,16 @@ async function getPosts(req, res) {
     return res.json(posts);
 }
 
+async function getPost(req, res) {
+    const post = await db.getPost(req.params.postId, req.user.id);
+    return res.json(post);
+}
+
+async function getPostComments(req, res) {
+    const comments = await db.getPostComments(req.params.postId, req.user.id);
+    return res.json(comments);
+}
+
 const validatePost = [
     body('content').trim()
     .notEmpty().withMessage('Content cannot be empty.')
@@ -31,5 +41,7 @@ const createPost = [
 
 module.exports = {
     getPosts,
+    getPost,
+    getPostComments,
     createPost
 }

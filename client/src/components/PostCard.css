@@ -1,4 +1,6 @@
 .post-card {
+    text-decoration: none;
+    color: inherit;
     padding: 10px;
     display: grid;
     grid-template-columns: 100px 1fr;

@@ -5,6 +5,8 @@ import UserProfile from './pages/UserProfile.jsx'
 import Users from './pages/Users.jsx'
 import CreatePost from './pages/CreatePost.jsx'
 import User from './pages/User.jsx'
+import Post from './pages/Post.jsx'
+
 
 
 export default function App() {
@@ -17,6 +19,7 @@ export default function App() {
             <Route path='/profile' element={<UserProfile />} />
             <Route path='/create' element={<CreatePost />} />
             <Route path='/users/:userId' element={<User />} />
+            <Route path='/posts/:postId' element={<Post />} />
         </Routes>
     )
 }

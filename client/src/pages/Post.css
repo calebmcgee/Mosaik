@@ -1,0 +1,45 @@
+.post {
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+    background: inherit;
+}
+
+.post-avatar {
+    height: 50px;
+    width: 50px;
+    border-radius: 10px;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.post-header a {
+    color: #222;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.post-header a:hover {
+    text-decoration: underline;
+}
+
+.post-comments {
+    background: white;
+}
+
+.post-comments-navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 2px solid black;
+    padding: 10px 0px;
+}
+
+.user-profile-navbar:hover {
+    background-color: grey;
+}

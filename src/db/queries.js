@@ -208,11 +208,7 @@ async function getPost(postId, currentUser) {
             posts.id = $1 
         GROUP BY 
             posts.id,
-            posts.content,
-            posts.created_at,
             users.id,
-            users.first_name,
-            users.username,
             user_like.user_id`,[postId, currentUser]
     );
 
@@ -300,11 +296,7 @@ async function getHomePosts(userId) {
             AND user_like.user_id = $1
         GROUP BY 
             posts.id,
-            posts.content,
-            posts.created_at,
             users.id,
-            users.first_name,
-            users.username,
             user_like.user_id
 
         ORDER BY posts.created_at DESC`, [userId]
@@ -355,8 +347,8 @@ async function getPostComments(postId, currentUser) {
     const { rows } = await pool.query(`
         SELECT
             comments.id,
-            comments.post,
-            comments.author,
+            comments.post_id,
+            comments.author_id,
             comments.content,
             comments.created_at,
 
@@ -369,23 +361,17 @@ async function getPostComments(postId, currentUser) {
             (user_like.user_id IS NOT NULL) AS liked
         FROM comments
         JOIN users
-            ON comments.author = users.id
+            ON comments.author_id = users.id
         LEFT JOIN comment_likes
             ON comments.id = comment_likes.comment_id
         LEFT JOIN comment_likes user_like
             ON comments.id = user_like.comment_id
             AND $2 = user_like.user_id
         WHERE
-            comments.post = $1 
+            comments.post_id = $1 
         GROUP BY 
             comments.id,
-            comments.post,
-            comments.author,
-            comments.content,
-            comments.created_at,
             users.id,
-            users.first_name,
-            users.username,
             user_like.user_id`, [postId, currentUser]
     );
 

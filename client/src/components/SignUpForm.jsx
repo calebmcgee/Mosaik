@@ -5,8 +5,12 @@ export default function SignUpForm() {
         <form className='signup-form'>
             <h2>Sign Up</h2>
 
-            <label htmlFor="name">Name
-            <input type="text" name="name" id="name"/>
+            <label htmlFor="first-name">First Name
+            <input type="text" name="first-name" id="first-name"/>
+            </label>
+            
+            <label htmlFor="last-name">Last Name
+            <input type="text" name="last-name" id="last-name"/>
             </label>
 
             <label htmlFor="username">Username
@@ -15,6 +19,10 @@ export default function SignUpForm() {
 
             <label htmlFor="password">Password
             <input type="password" name="password" id="password"/>
+            </label>
+
+            <label htmlFor="confirm-password">Confirm Password
+                <input type="password" name="confirm-password" id="confirm-password"/>
             </label>
             
             <button type="submit">Sign Up</button>
