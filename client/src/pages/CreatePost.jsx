@@ -1,11 +1,11 @@
-import './CreatePost.css'
-import AppLayout from '../layouts/AppLayout'
-import { useState } from 'react'
+import './CreatePost.css';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useApi from '../hooks/useApi';
+import AppLayout from '../layouts/AppLayout';
 
-export default function CreatePost(){
-    const [ content, setContent ] = useState('');
+export default function CreatePost() {
+    const [content, setContent] = useState('');
     const [error, setError] = useState('');
     const navigate = useNavigate();
     const apiFetch = useApi();
@@ -23,27 +23,31 @@ export default function CreatePost(){
                 body: JSON.stringify({ content })
             });
 
-            if(!response) return;
+            if (!response) return;
 
             const data = await response.json();
 
-            if(!response.ok){
+            if (!response.ok) {
                 setError(data.message || 'Failed to post');
                 return;
             }
             navigate('/profile');
-        } catch(err) {
+        } catch (err) {
             setError(err + 'Error, try again');
         }
-        
     }
     return (
         <AppLayout>
-            <form className='create-post-form' onSubmit={handleCreate}>
+            <form className="create-post-form" onSubmit={handleCreate}>
                 <h1>Create Post</h1>
 
                 <label htmlFor="content">
-                    <input onChange={(event) => setContent(event.target.value)} type="text" name="content" id="content"/>
+                    <input
+                        onChange={(event) => setContent(event.target.value)}
+                        type="text"
+                        name="content"
+                        id="content"
+                    />
                 </label>
 
                 <div>
@@ -53,5 +57,5 @@ export default function CreatePost(){
             </form>
             {error ? error : null}
         </AppLayout>
-    )
+    );
 }

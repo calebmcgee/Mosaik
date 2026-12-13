@@ -1,12 +1,11 @@
-import './UserFeed.css'
-import UserCard from './UserCard'
+import './UserFeed.css';
+import UserCard from './UserCard';
 
-export default function UserFeed({ users }){
-    const userList = users.map((user)=> <li key={user.id}><UserCard user={user}/></li>)
-    return (
-        <ul className='user-feed'>
-            { userList }
-        </ul>
-    )
+export default function UserFeed({ users }) {
+    const userList = users.map((user) => (
+        <li key={user.id}>
+            <UserCard user={user} />
+        </li>
+    ));
+    return <ul className="user-feed">{userList}</ul>;
 }
-

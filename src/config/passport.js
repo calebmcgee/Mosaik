@@ -1,40 +1,38 @@
-const db = require('../db/queries');
 const passport = require('passport');
 const LocalStrategy = require('passport-local').Strategy;
 const bcrypt = require('bcryptjs');
+const db = require('../db/queries');
 
 passport.use(
-    new LocalStrategy(
-        { usernameField: 'username' },
-        async (username, password, done) => {
-            try {
-                const user = await db.getUser(username);
-                if(!user) {
-                    return done(null, false, { message: "Incorrect username/password combination"});
-                }
-                const match = await bcrypt.compare(password, user.password);
-                if(!match) {
-                    return done(null, false, { message: "Incorrect username/password combination"});
-                }
-                return done(null, user);
-            } catch(err) {
-                return done(err);
+    new LocalStrategy({ usernameField: 'username' }, async (username, password, done) => {
+        try {
+            const user = await db.getUser(username);
+            if (!user) {
+                return done(null, false, { message: 'Incorrect username/password combination' });
             }
+            const match = await bcrypt.compare(password, user.password);
+            if (!match) {
+                return done(null, false, { message: 'Incorrect username/password combination' });
+            }
+            return done(null, user);
+        } catch (err) {
+            return done(err);
+        }
     })
 );
 
 passport.serializeUser((user, done) => {
-  done(null, user.id);
+    done(null, user.id);
 });
 
 passport.deserializeUser(async (id, done) => {
-  try {
-    const user = await db.getUserById(id);
+    try {
+        const user = await db.getUserById(id);
 
-    done(null, user);
-  } catch(err) {
-    done(err);
-  }
+        done(null, user);
+    } catch (err) {
+        done(err);
+    }
 });
 
 module.exports = passport;

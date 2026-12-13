@@ -6,8 +6,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node src/app.js",
-    "dev": "node --watch src/app.js",
-    "dbsetup": "psql $DATABASE_URL -f src/db/schema.sql"
+    "dev": "node --watch-path=src src/app.js",
+    "dbsetup": "psql $DATABASE_URL -f src/db/schema.sql",
+    "format": "prettier --write \"src/**/*.{js,css}\" \"client/src/**/*.{js,jsx,css}\" \"client/*.{js,html}\""
   },
   "keywords": [],
   "author": "",
@@ -23,5 +24,8 @@
     "passport": "^0.7.0",
     "passport-local": "^1.0.0",
     "pg": "^8.20.0"
+  },
+  "devDependencies": {
+    "prettier": "3.10.2"
   }
 }

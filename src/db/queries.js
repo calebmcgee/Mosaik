@@ -1,17 +1,16 @@
 const pool = require('./pool');
-const gravatar = require(`gravatar`);
+const gravatar = require('gravatar');
 
 /* USERS */
-//createUser
-async function createUser(firstname, lastname, userfirstname, lastname, password){
+
+async function createUser(firstname, lastname, userfirstname, lastname, password) {
     await pool.query(`
-        INSERT INTO users (first_name, last_name, username, password) 
+        INSERT INTO users (first_name, last_name, username, password)
         VALUES ($1, $2, $3)`, [firstName, lastName, username, password]
     );
 }
 
-//getAllUsers
-async function getAllUsers(currentUser){
+async function getAllUsers(currentUser) {
     const { rows } = await pool.query(`
         SELECT
             users.id,
@@ -23,7 +22,7 @@ async function getAllUsers(currentUser){
         FROM users
         LEFT JOIN follows followers
             ON users.id = followers.following_id
-        WHERE 
+        WHERE
             users.id != $1
         GROUP BY
             users.id
@@ -31,53 +30,51 @@ async function getAllUsers(currentUser){
     );
 
     const users = rows;
-    for (const user of users){
+    for (const user of users) {
         user.avatar = gravatar.url(user.username, {
-            d: "identicon"
+            d: 'identicon'
         });
     }
 
     return users;
 }
 
-//getUser
-async function getUser(username){
+async function getUser(username) {
     const { rows } = await pool.query(`
-        SELECT * FROM users 
+        SELECT * FROM users
         WHERE username = $1`, [username]
     );
 
     const user = rows[0];
     user.avatar = gravatar.url(user.username, {
-        d: "identicon"
+        d: 'identicon'
     });
 
     return user;
 }
 
-//getUserById
 async function getUserById(id) {
     const { rows } = await pool.query(`
-        SELECT * FROM users 
+        SELECT * FROM users
         WHERE id = $1`, [id]
     );
 
     const user = rows[0];
     user.avatar = gravatar.url(user.username, {
-        d: "identicon"
+        d: 'identicon'
     });
 
     return user;
 }
 
-async function getUserInfo(id) { 
+async function getUserInfo(id) {
     const { rows } = await pool.query(`
         SELECT
             users.id,
-            users.first_name, 
+            users.first_name,
             users.last_name,
             users.username,
-            
+
             COUNT(DISTINCT followers.user_id)::int AS follower_count,
             COUNT(DISTINCT following.following_id)::int AS following_count,
 
@@ -91,12 +88,12 @@ async function getUserInfo(id) {
             ON users.id = posts.author_id
         WHERE users.id = $1
         GROUP BY
-            users.id`,[id]
+            users.id`, [id]
     );
 
     const user = rows[0];
     user.avatar = gravatar.url(user.username, {
-        d: "identicon"
+        d: 'identicon'
     });
 
     return user;
@@ -120,36 +117,36 @@ async function unfollowUser(userId, unfollowingId) {
 
 async function getFollowing(userId) {
     const { rows } = await pool.query(`
-        SELECT * FROM user_following 
+        SELECT * FROM user_following
         WHERE user_id = $1`, [userId]
     );
     const followingList = [];
-    for(const row of rows) {
-        followingList.push(row.following_id)
+    for (const row of rows) {
+        followingList.push(row.following_id);
     }
     return followingList;
-}  
+}
 
-async function getFollowers(userId) { 
-        const { rows } = await pool.query(`
-        SELECT * FROM user_following 
+async function getFollowers(userId) {
+    const { rows } = await pool.query(`
+        SELECT * FROM user_following
         WHERE following_id = $1`, [userId]
     );
     const followersList = [];
-    for(const row of rows) {
-        followersList.push(row.user_id)
+    for (const row of rows) {
+        followersList.push(row.user_id);
     }
     return followersList;
 }
 
-async function toggleFollow(userId, followingId){
+async function toggleFollow(userId, followingId) {
     const deleted = await pool.query(`
         DELETE FROM user_following
         WHERE user_id = $1
         AND following_id = $2`, [userId, followingId]
     );
 
-    if(deleted.rowCount === 0){
+    if (deleted.rowCount === 0) {
         await pool.query(`
             INSERT INTO user_following(user_id, following_id) VALUES ($1, $2)`, [userId, followingId]
         );
@@ -159,22 +156,22 @@ async function toggleFollow(userId, followingId){
 /* POSTS */
 
 async function createPost(authorId, content) {
-    await pool.query(`INSERT INTO posts(author, content) VALUES ($1, $2)`, [authorId, content]
+    await pool.query(`
+        INSERT INTO posts(author, content) VALUES ($1, $2)`, [authorId, content]
     );
 }
 
 async function deletePost(postId) {
     const content = "Post Deleted";
     await pool.query(`
-        UPDATE posts 
+        UPDATE posts
         SET content = $1,
             updated_at = CURRENT_TIMESTAMP
         WHERE id = $2`, [content, postId]
     );
-
 }
 
-async function getAllPosts(){
+async function getAllPosts() {
     const { rows } = await pool.query(`SELECT * FROM posts`);
     return rows;
 }
@@ -205,16 +202,16 @@ async function getPost(postId, currentUser) {
             ON posts.id = user_like.post_id
             AND $2 = user_like.user_id
         WHERE
-            posts.id = $1 
-        GROUP BY 
+            posts.id = $1
+        GROUP BY
             posts.id,
             users.id,
-            user_like.user_id`,[postId, currentUser]
+            user_like.user_id`, [postId, currentUser]
     );
 
     const post = rows[0];
     post.author_avatar = gravatar.url(post.author_username, {
-        d: "identicon"
+        d: 'identicon'
     });
 
     return post;
@@ -222,7 +219,7 @@ async function getPost(postId, currentUser) {
 
 async function getUserPosts(userId) {
     const { rows } = await pool.query(`
-        SELECT 
+        SELECT
             posts.id,
             posts.content,
             posts.created_at,
@@ -247,7 +244,7 @@ async function getUserPosts(userId) {
             AND users.id = user_like.user_id
         WHERE
             users.id = $1
-        GROUP BY 
+        GROUP BY
             posts.id,
             posts.content,
             posts.created_at,
@@ -260,9 +257,9 @@ async function getUserPosts(userId) {
     );
 
     const posts = rows;
-    for (const post of posts){
+    for (const post of posts) {
         post.author_avatar = gravatar.url(post.author_username, {
-            d: "identicon"
+            d: 'identicon'
         });
     }
 
@@ -271,7 +268,7 @@ async function getUserPosts(userId) {
 
 async function getHomePosts(userId) {
     const { rows } = await pool.query(`
-        SELECT 
+        SELECT
             posts.id,
             posts.content,
             posts.created_at,
@@ -294,7 +291,7 @@ async function getHomePosts(userId) {
         LEFT JOIN post_likes user_like
             ON posts.id = user_like.post_id
             AND user_like.user_id = $1
-        GROUP BY 
+        GROUP BY
             posts.id,
             users.id,
             user_like.user_id
@@ -303,25 +300,25 @@ async function getHomePosts(userId) {
     );
 
     const posts = rows;
-    for (const post of posts){
+    for (const post of posts) {
         post.author_avatar = gravatar.url(post.author_username, {
-            d: "identicon"
+            d: 'identicon'
         });
     }
 
     return posts;
-
 }
+
 /* LIKES */
 
-async function togglePostLike(userId, postId){
+async function togglePostLike(userId, postId) {
     const deleted = await pool.query(`
         DELETE FROM post_likes
         WHERE user_id = $1
         AND post_id = $2`, [userId, postId]
     );
 
-    if(deleted.rowCount === 0){
+    if (deleted.rowCount === 0) {
         await pool.query(`
             INSERT INTO post_likes(user_id, post_id) VALUES ($1, $2)`, [userId, postId]
         );
@@ -330,16 +327,17 @@ async function togglePostLike(userId, postId){
 
 async function getPostLikes(postId) {
     const { rows } = pool.query(`
-        SELECT * FROM post_likes 
+        SELECT * FROM post_likes
         WHERE post_id = $1`, [postId]
-    )
+    );
     return rows;
 }
 
 /* COMMENTS */
 
 async function createComment(userId, postId, content) {
-    await pool.query(`INSERT INTO comments(author, post, content) VALUES ($1, $2, $3)`, [userId, postId, content]
+    await pool.query(`
+        INSERT INTO comments(author, post, content) VALUES ($1, $2, $3)`, [userId, postId, content]
     );
 }
 
@@ -368,22 +366,21 @@ async function getPostComments(postId, currentUser) {
             ON comments.id = user_like.comment_id
             AND $2 = user_like.user_id
         WHERE
-            comments.post_id = $1 
-        GROUP BY 
+            comments.post_id = $1
+        GROUP BY
             comments.id,
             users.id,
             user_like.user_id`, [postId, currentUser]
     );
 
     const comments = rows;
-    for (const comment of comments){
+    for (const comment of comments) {
         comment.author_avatar = gravatar.url(comment.author_username, {
-            d: "identicon"
+            d: 'identicon'
         });
     }
 
     return comments;
-
 }
 
 module.exports = {
@@ -407,4 +404,4 @@ module.exports = {
     getPostLikes,
     getPostComments,
     createComment
-}
+};

@@ -1,7 +1,6 @@
-const seedContent = require('./seed-content.json');
 const bcrypt = require('bcryptjs');
 const pool = require('./pool');
-
+const seedContent = require('./seed-content.json');
 
 const usersQuery = `
     INSERT INTO users (first_name, last_name, username, password)
@@ -33,7 +32,6 @@ const followsQuery = `
     VALUES ($1, $2)
 `;
 
-
 async function seedUsers() {
     try {
         const users = seedContent.users;
@@ -41,16 +39,11 @@ async function seedUsers() {
         for (const user of users) {
             const hashedPassword = await bcrypt.hash('Password123!', 10);
 
-            await pool.query(usersQuery, [
-                user.first_name, 
-                user.last_name, 
-                user.username, 
-                hashedPassword
-            ]);
+            await pool.query(usersQuery, [user.first_name, user.last_name, user.username, hashedPassword]);
         }
         console.log('Users Seeded.');
-    } catch(err) {
-        console.error('Users Seeding Failed: ' + err)
+    } catch (err) {
+        console.error('Users Seeding Failed: ' + err);
     }
 }
 
@@ -59,14 +52,11 @@ async function seedPosts() {
         const posts = seedContent.posts;
 
         for (const post of posts) {
-            await pool.query(postsQuery, [
-                post.author_id, 
-                post.content
-            ]);
+            await pool.query(postsQuery, [post.author_id, post.content]);
         }
         console.log('Posts Seeded.');
-    } catch(err) {
-        console.error('Posts Seeding Failed: ' + err)
+    } catch (err) {
+        console.error('Posts Seeding Failed: ' + err);
     }
 }
 
@@ -75,15 +65,11 @@ async function seedComments() {
         const comments = seedContent.comments;
 
         for (const comment of comments) {
-            await pool.query(commentsQuery, [
-                comment.author_id,
-                comment.post_id, 
-                comment.content
-            ]);
+            await pool.query(commentsQuery, [comment.author_id, comment.post_id, comment.content]);
         }
         console.log('Comments Seeded.');
-    } catch(err) {
-        console.error('Comments Seeding Failed: ' + err)
+    } catch (err) {
+        console.error('Comments Seeding Failed: ' + err);
     }
 }
 
@@ -92,13 +78,10 @@ async function seedPostLikes() {
         const post_likes = seedContent.post_likes;
 
         for (const like of post_likes) {
-            await pool.query(postLikesQuery, [
-                like.user_id,
-                like.post_id
-            ]);
+            await pool.query(postLikesQuery, [like.user_id, like.post_id]);
         }
         console.log('Post Likes Seeded.');
-    } catch(err) {
+    } catch (err) {
         console.error('Post Likes Seeding Failed: ' + err);
     }
 }
@@ -108,13 +91,10 @@ async function seedCommentLikes() {
         const comment_likes = seedContent.comment_likes;
 
         for (const like of comment_likes) {
-            await pool.query(commentLikesQuery, [
-                like.user_id,
-                like.comment_id
-            ]);
+            await pool.query(commentLikesQuery, [like.user_id, like.comment_id]);
         }
         console.log('Comment Likes Seeded.');
-    } catch(err) {
+    } catch (err) {
         console.error('Comment Likes Seeding Failed: ' + err);
     }
 }
@@ -124,23 +104,20 @@ async function seedFollows() {
         const follows = seedContent.follows;
 
         for (const follow of follows) {
-            await pool.query(followsQuery, [
-                follow.user_id,
-                follow.following_id
-            ]);
+            await pool.query(followsQuery, [follow.user_id, follow.following_id]);
         }
         console.log('Follows Seeded.');
-    } catch(err) {
+    } catch (err) {
         console.error('Follows Seeding Failed: ' + err);
     }
 }
-async function seed(){
-    //await seedUsers();
-    //await seedPosts();
-    //await seedComments();
+async function seed() {
+    await seedUsers();
+    await seedPosts();
+    await seedComments();
     await seedPostLikes();
     await seedCommentLikes();
-    //await seedFollows();
+    await seedFollows();
     await pool.end();
 }
 

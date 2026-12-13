@@ -1,7 +1,5 @@
-import './Rightbar.css'
+import './Rightbar.css';
 
-export default function RightBar(){
-    return(
-        <div></div>
-    )
+export default function Rightbar() {
+    return <div></div>;
 }

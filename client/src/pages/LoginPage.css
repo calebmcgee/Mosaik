@@ -1,11 +1,10 @@
-.login-page-container { 
+.login-page-container {
     height: 100vh;
     background-color: black;
 
     display: grid;
     grid-template-columns: 600px 1fr;
     gap: 2px;
-
 }
 
 .login-page-container > * {
@@ -20,4 +19,3 @@
     gap: 20px;
     align-items: center;
 }
-

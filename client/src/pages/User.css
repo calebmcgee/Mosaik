@@ -1,0 +1,29 @@
+.user-avatar {
+    margin: 0px 10px;
+    height: 150px;
+    width: 150px;
+    border-radius: 10px;
+}
+
+.user {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.user-footer {
+    display: flex;
+    gap: 20px;
+}
+
+.user-navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 2px solid black;
+    padding: 10px 0px;
+}
+
+.user-navbar:hover {
+    background-color: grey;
+}

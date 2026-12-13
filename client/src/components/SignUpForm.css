@@ -10,7 +10,7 @@
     border: none;
 }
 
-.signup-form input{
+.signup-form input {
     border: none;
 }
 
@@ -22,7 +22,6 @@
 .signup-form label {
     display: flex;
     flex-direction: column;
-    
 
     padding: 10px;
     border: 1px solid black;

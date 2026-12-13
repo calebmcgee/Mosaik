@@ -16,6 +16,4 @@ usersRouter.get('/:userId', getUser);
 
 usersRouter.get('/:userId/posts', getUserPosts);
 
-
-
 module.exports = usersRouter;

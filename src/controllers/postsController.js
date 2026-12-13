@@ -1,5 +1,5 @@
-const db = require('../db/queries');
 const { body, validationResult, matchedData } = require('express-validator');
+const db = require('../db/queries');
 
 async function getPosts(req, res) {
     const posts = await db.getHomePosts(req.user.id);
@@ -16,17 +16,18 @@ async function getPostComments(req, res) {
     return res.json(comments);
 }
 
+// prettier-ignore
 const validatePost = [
     body('content').trim()
-    .notEmpty().withMessage('Content cannot be empty.')
-    .isLength({max: 1000}).withMessage('Post must be less than 1000 characters.')
+        .notEmpty().withMessage('Content cannot be empty.')
+        .isLength({ max: 1000 }).withMessage('Post must be less than 1000 characters.')
 ];
 
 const createPost = [
     validatePost,
     async (req, res) => {
         const errors = validationResult(req);
-        if(!errors.isEmpty()){
+        if (!errors.isEmpty()) {
             return res.status(400).render('home', {
                 title: 'Home',
                 user: req.user,
@@ -36,12 +37,13 @@ const createPost = [
         }
         const { content } = matchedData(req);
         await db.createPost(req.user.id, content);
-        res.redirect("/home");
-}];
+        res.redirect('/home');
+    }
+];
 
 module.exports = {
     getPosts,
     getPost,
     getPostComments,
     createPost
-}
+};

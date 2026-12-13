@@ -10,32 +10,29 @@ const usersRouter = require('./routes/usersRouter');
 const commentsRouter = require('./routes/commentsRouter');
 const relationsRouter = require('./routes/relationsRouter');
 
-
 const app = express();
 const PORT = 3000;
 
-const assetsPath = path.join(__dirname, "/public");
+const assetsPath = path.join(__dirname, '/public');
 app.use(express.static(assetsPath));
-app.set("views", path.join(__dirname, "/views"));
-app.set("view engine", "ejs");
+app.set('views', path.join(__dirname, '/views'));
+app.set('view engine', 'ejs');
 
 // Replace cats with a .env secret later
-app.use(session({ secret: "cats", resave: false, saveUninitialized: false}));
+app.use(session({ secret: 'cats', resave: false, saveUninitialized: false }));
 app.use(passport.initialize());
 app.use(passport.session());
-app.use(express.urlencoded({extended: true}));
+app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-
-app.use("/api", loginRouter);
-app.use("/api/posts", postsRouter);
-app.use("/api/users", usersRouter);
-app.use("/api/comments", commentsRouter);
-app.use("/api/relations", relationsRouter);
-
+app.use('/api', loginRouter);
+app.use('/api/posts', postsRouter);
+app.use('/api/users', usersRouter);
+app.use('/api/comments', commentsRouter);
+app.use('/api/relations', relationsRouter);
 
 app.listen(PORT, (err) => {
-    if (err){
+    if (err) {
         throw err;
     }
     console.log(`App listening on port ${PORT}.`);

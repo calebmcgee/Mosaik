@@ -5,14 +5,12 @@ export default function CommentCard({ comment }) {
     return (
         <div className="comment-card">
             <div>
-                <img className="comment-avatar" src={comment.author_avatar}/>
+                <img className="comment-card-avatar" src={comment.author_avatar} alt="PFP" />
             </div>
 
             <div>
                 <div className="comment-card-header">
-                    <Link to={`/users/${comment.author_id}`}>
-                        {comment.author_name}
-                    </Link>
+                    <Link to={`/users/${comment.author_id}`}>{comment.author_name}</Link>
                     <p>-</p>
                     <p>{new Date(comment.created_at).toLocaleDateString()}</p>
                 </div>

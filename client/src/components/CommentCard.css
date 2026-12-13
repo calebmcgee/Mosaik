@@ -12,11 +12,9 @@
     border-radius: 10px;
 }
 
-
-.comment-card-header{
+.comment-card-header {
     display: flex;
     gap: 20px;
-
 }
 
 .comment-card-content {

@@ -16,4 +16,4 @@ async function toggleFollow(req, res) {
 module.exports = {
     toggleLike,
     toggleFollow
-}
+};

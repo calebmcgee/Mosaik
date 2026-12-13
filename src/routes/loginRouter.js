@@ -3,12 +3,10 @@ const { postLogin, logout, postSignUp } = require('../controllers/loginControlle
 
 const loginRouter = Router();
 
-loginRouter.post("/login", postLogin);
+loginRouter.post('/login', postLogin);
 
-loginRouter.post("/logout", logout);
+loginRouter.post('/logout', logout);
 
-loginRouter.post("/signUp", postSignUp);
-
+loginRouter.post('/signUp', postSignUp);
 
 module.exports = loginRouter;
-

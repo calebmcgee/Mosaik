@@ -1,8 +1,8 @@
-import './Post.css'
-import AppLayout from '../layouts/AppLayout';
-import useApi from '../hooks/useApi';
+import './Post.css';
 import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import useApi from '../hooks/useApi';
+import AppLayout from '../layouts/AppLayout';
 import CommentFeed from '../components/CommentFeed';
 
 export default function Post() {
@@ -24,7 +24,7 @@ export default function Post() {
                 }
 
                 const data = await response.json();
-                console.log("POSTS:", data);
+
                 setPost(data);
             } catch (err) {
                 console.log(err);
@@ -42,7 +42,7 @@ export default function Post() {
                 }
 
                 const data = await response.json();
-                console.log("COMMENTS:", data);
+
                 setComments(data);
             } catch (err) {
                 console.log(err);
@@ -57,14 +57,12 @@ export default function Post() {
         <AppLayout>
             <div className="post">
                 <div>
-                    <img className="post-avatar" src={post.author_avatar} alt='PFP'/>
+                    <img className="post-avatar" src={post.author_avatar} alt="PFP" />
                 </div>
 
                 <div>
                     <div className="post-card-header">
-                        <Link to={`/users/${post.author_id}`}>
-                            {post.author_name}
-                        </Link>
+                        <Link to={`/users/${post.author_id}`}>{post.author_name}</Link>
                         <p>-</p>
                         <p>{new Date(post.created_at).toLocaleDateString()}</p>
                     </div>
@@ -74,16 +72,14 @@ export default function Post() {
                     </div>
 
                     <div className="post-card-footer">
-                        <p>{"Likes: " + post.like_count}</p>
-                        <p>{"Comments: " + post.comment_count}</p>
+                        <p>Likes: {post.like_count}</p>
+                        <p>Comments: {post.comment_count}</p>
                     </div>
                 </div>
             </div>
 
             <div className="post-comments">
-                <div className="post-comments-navbar">
-                    Comments
-                </div>
+                <div className="post-comments-navbar">Comments</div>
 
                 <CommentFeed comments={comments} />
             </div>

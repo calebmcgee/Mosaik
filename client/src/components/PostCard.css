@@ -12,11 +12,9 @@
     border-radius: 10px;
 }
 
-
-.post-card-header{
+.post-card-header {
     display: flex;
     gap: 20px;
-
 }
 
 .post-card-content {

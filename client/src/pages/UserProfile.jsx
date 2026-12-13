@@ -1,9 +1,8 @@
-import './UserProfile.css'
+import './UserProfile.css';
+import { useState, useEffect } from 'react';
+import useApi from '../hooks/useApi';
 import AppLayout from '../layouts/AppLayout';
 import Feed from '../components/Feed';
-import useApi from '../hooks/useApi';
-import { useState, useEffect } from 'react';
-
 
 export default function UserProfile() {
     const [posts, setPosts] = useState([]);
@@ -11,53 +10,51 @@ export default function UserProfile() {
 
     const apiFetch = useApi();
 
-    useEffect(()=>{
+    useEffect(() => {
         async function getMe() {
             try {
                 const response = await apiFetch('/api/users/me');
 
-                if(!response) return;
+                if (!response) return;
 
-                if(!response.ok){
+                if (!response.ok) {
                     throw new Error('Failed to fetch user');
                 }
 
                 const data = await response.json();
 
                 setUser(data);
-            } catch(err) {
+            } catch (err) {
                 console.log(err);
             }
         }
-        
+
         async function getMyPosts() {
             try {
                 const response = await apiFetch('/api/users/me/posts');
 
-                if(!response) return;
+                if (!response) return;
 
-                if(!response.ok){
+                if (!response.ok) {
                     throw new Error('Failed to fetch posts');
                 }
 
                 const data = await response.json();
 
                 setPosts(data);
-            } catch(err) {
+            } catch (err) {
                 console.log(err);
             }
         }
         getMe();
         getMyPosts();
-    },[apiFetch]);
-
-    
+    }, [apiFetch]);
 
     return (
         <AppLayout>
             <div className="user-profile">
                 <div>
-                    <img className="user-profile-avatar" src={user.avatar} alt="PFP"></img>
+                    <img className="user-profile-avatar" src={user.avatar} alt="PFP" />
                 </div>
                 <div>
                     <p>{user.first_name}</p>
@@ -68,10 +65,8 @@ export default function UserProfile() {
                     </div>
                 </div>
             </div>
-            <div className='user-profile-navbar'>
-                Posts
-            </div>
-            <Feed posts={posts}/>
+            <div className="user-profile-navbar">Posts</div>
+            <Feed posts={posts} />
         </AppLayout>
-    )
+    );
 }
