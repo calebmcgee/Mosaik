@@ -9,6 +9,7 @@ const postsRouter = require('./routes/postsRouter');
 const usersRouter = require('./routes/usersRouter');
 const commentsRouter = require('./routes/commentsRouter');
 const relationsRouter = require('./routes/relationsRouter');
+const { errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 const PORT = 3000;
@@ -30,6 +31,8 @@ app.use('/api/posts', postsRouter);
 app.use('/api/users', usersRouter);
 app.use('/api/comments', commentsRouter);
 app.use('/api/relations', relationsRouter);
+
+app.use(errorHandler);
 
 app.listen(PORT, (err) => {
     if (err) {

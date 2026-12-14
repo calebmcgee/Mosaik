@@ -1,7 +1,8 @@
 const bcrypt = require('bcryptjs');
-const { body, validationResult, matchedData } = require('express-validator');
+const { body, matchedData } = require('express-validator');
 const db = require('../db/queries');
 const passport = require('../config/passport');
+const { checkValidation } = require('../middleware/checkValidation');
 
 /* LOGIN */
 
@@ -15,15 +16,7 @@ const validateLogin = [
 
 const postLogin = [
     validateLogin,
-    (req, res, next) => {
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            return res.status(400).json({
-                message: errors.array()
-            });
-        }
-        return next();
-    },
+    checkValidation,
     (req, res, next) => {
         passport.authenticate('local', (err, user, info) => {
             if (err) {
@@ -69,10 +62,10 @@ async function logout(req, res, next) {
 const validateSignUp = [
     body('firstName').trim()
         .notEmpty().withMessage('Must enter first name.')
-        .isAlpha().withMessage('Must only contain letters.'),
+        .isAlpha().withMessage('First name must only contain letters.'),
     body('lastName').trim()
         .notEmpty().withMessage('Must enter last name.')
-        .isAlpha().withMessage('Must only contain letters.'),
+        .isAlpha().withMessage('Last name must only contain letters.'),
     body('username').trim()
         .notEmpty().withMessage('Must enter username.')
         .isLength({ min: 4, max: 16 }).withMessage('Username must be between 4-16 characters.'),
@@ -85,20 +78,22 @@ const validateSignUp = [
 
 const postSignUp = [
     validateSignUp,
+    checkValidation,
     async (req, res, next) => {
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            return res.status(400).render('login', {
-                title: 'Happening Now',
-                errors: errors.array()
-            });
-        }
         try {
             const { firstName, lastName, username, password } = matchedData(req);
             const hashedPassword = await bcrypt.hash(password, 10);
             await db.createUser(firstName, lastName, username, hashedPassword);
-            res.redirect('/');
+            return res.status(201).json({
+                message: 'Account created.'
+            });
         } catch (err) {
+            // 23505 is the postgres error code for a unique constraint (username taken)
+            if (err.code === '23505') {
+                return res.status(409).json({
+                    message: 'Username already taken.'
+                });
+            }
             next(err);
         }
     }

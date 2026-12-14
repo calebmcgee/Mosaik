@@ -25,16 +25,12 @@ export default function LoginForm() {
             const data = await response.json();
 
             if (!response.ok) {
-                setError(
-                    Array.isArray(data.message)
-                        ? data.message.map((error) => error.msg).join(' ')
-                        : data.message || 'Login failed'
-                );
+                setError(data.message);
                 return;
             }
             navigate('/home');
-        } catch (err) {
-            setError(err + 'Error, try again.');
+        } catch {
+            setError('Connection failed, try again.');
         }
     }
 

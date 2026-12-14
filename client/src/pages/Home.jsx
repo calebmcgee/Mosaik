@@ -29,9 +29,13 @@ export default function Home() {
         getPosts();
     }, [apiFetch]);
 
+    function handleDelete(postId) {
+        setPosts(posts.filter((post) => post.id !== postId));
+    }
+
     return (
         <AppLayout>
-            <Feed posts={posts} />
+            <Feed posts={posts} onDelete={handleDelete} />
         </AppLayout>
     );
 }

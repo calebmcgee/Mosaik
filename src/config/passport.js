@@ -8,11 +8,11 @@ passport.use(
         try {
             const user = await db.getUser(username);
             if (!user) {
-                return done(null, false, { message: 'Incorrect username/password combination' });
+                return done(null, false, { message: 'Incorrect username/password combination.' });
             }
             const match = await bcrypt.compare(password, user.password);
             if (!match) {
-                return done(null, false, { message: 'Incorrect username/password combination' });
+                return done(null, false, { message: 'Incorrect username/password combination.' });
             }
             return done(null, user);
         } catch (err) {

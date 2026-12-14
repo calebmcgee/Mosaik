@@ -15,7 +15,7 @@ export default function CreatePost() {
         setError('');
 
         try {
-            const response = apiFetch('/api/profile/create', {
+            const response = await apiFetch('/api/posts', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -28,34 +28,36 @@ export default function CreatePost() {
             const data = await response.json();
 
             if (!response.ok) {
-                setError(data.message || 'Failed to post');
+                setError(data.message);
                 return;
             }
             navigate('/profile');
-        } catch (err) {
-            setError(err + 'Error, try again');
+        } catch {
+            setError('Connection failed, try again.');
         }
     }
+
     return (
         <AppLayout>
             <form className="create-post-form" onSubmit={handleCreate}>
                 <h1>Create Post</h1>
 
-                <label htmlFor="content">
-                    <input
-                        onChange={(event) => setContent(event.target.value)}
-                        type="text"
-                        name="content"
-                        id="content"
-                    />
-                </label>
+                <textarea
+                    onChange={(event) => setContent(event.target.value)}
+                    value={content}
+                    name="content"
+                    aria-label="Content"
+                    placeholder="What's going on?"
+                    maxLength="1000"
+                />
 
                 <div>
                     <p>{content.length}/1000</p>
                     <button type="submit">Post</button>
                 </div>
+
+                {error && <p className="error-message">{error}</p>}
             </form>
-            {error ? error : null}
         </AppLayout>
     );
 }

@@ -1,12 +1,13 @@
 import './UserProfile.css';
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import useApi from '../hooks/useApi';
 import AppLayout from '../layouts/AppLayout';
 import Feed from '../components/Feed';
 
 export default function UserProfile() {
     const [posts, setPosts] = useState([]);
-    const [user, setUser] = useState([]);
+    const [user, setUser] = useState(null);
 
     const apiFetch = useApi();
 
@@ -50,23 +51,29 @@ export default function UserProfile() {
         getMyPosts();
     }, [apiFetch]);
 
+    function handleDelete(postId) {
+        setPosts(posts.filter((post) => post.id !== postId));
+    }
+
     return (
         <AppLayout>
-            <div className="user-profile">
-                <div>
-                    <img className="user-profile-avatar" src={user.avatar} alt="PFP" />
-                </div>
-                <div>
-                    <p>{user.first_name}</p>
-                    <p>{user.username}</p>
-                    <div className="user-profile-footer">
-                        <p>{user.following_count} Following</p>
-                        <p>{user.follower_count} Followers</p>
+            {user && (
+                <div className="user-profile">
+                    <div>
+                        <img className="user-profile-avatar" src={user.avatar} alt="PFP" />
+                    </div>
+                    <div>
+                        <p>{user.first_name}</p>
+                        <p>{user.username}</p>
+                        <div className="user-profile-footer">
+                            <Link to={`/users/${user.id}/following`}>{user.following_count} Following</Link>
+                            <Link to={`/users/${user.id}/followers`}>{user.follower_count} Followers</Link>
+                        </div>
                     </div>
                 </div>
-            </div>
+            )}
             <div className="user-profile-navbar">Posts</div>
-            <Feed posts={posts} />
+            <Feed posts={posts} onDelete={handleDelete} />
         </AppLayout>
     );
 }

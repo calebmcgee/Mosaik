@@ -4,7 +4,7 @@ const checkAuth = async (req, res, next) => {
         return next();
     }
     return res.status(401).json({
-        message: 'Not authenticated'
+        message: 'Not authenticated.'
     });
 };
 

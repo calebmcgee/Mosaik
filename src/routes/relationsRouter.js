@@ -1,10 +1,14 @@
 const { Router } = require('express');
 const { checkAuth } = require('../middleware/checkAuth');
-const { toggleLike, toggleFollow } = require('../controllers/relationsController');
+const { toggleLike, toggleCommentLike, toggleFollow } = require('../controllers/relationsController');
 
 const relationsRouter = Router();
 relationsRouter.use(checkAuth);
 
-relationsRouter.post('/:postId/toggleLike', toggleLike);
+relationsRouter.post('/posts/:postId/toggleLike', toggleLike);
+
+relationsRouter.post('/comments/:commentId/toggleLike', toggleCommentLike);
+
+relationsRouter.post('/users/:userId/toggleFollow', toggleFollow);
 
 module.exports = relationsRouter;

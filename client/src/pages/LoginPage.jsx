@@ -5,14 +5,23 @@ import SignUpForm from '../components/SignUpForm';
 
 export default function LoginPage() {
     const [isLogin, setIsLogin] = useState(true);
+    const [message, setMessage] = useState('');
 
     function toggleForm() {
         setIsLogin(!isLogin);
+        setMessage('');
     }
+
+    function handleSignUp() {
+        setIsLogin(true);
+        setMessage('Account created, you can now login.');
+    }
+
     return (
         <div className="login-page-container">
             <div className="login-page-form-container">
-                {isLogin ? <LoginForm /> : <SignUpForm />}
+                {message && <p>{message}</p>}
+                {isLogin ? <LoginForm /> : <SignUpForm onSignUp={handleSignUp} />}
 
                 <span>
                     {isLogin ? 'Dont have an account? ' : 'Already have an account? '}

@@ -1,5 +1,6 @@
-const { body, validationResult, matchedData } = require('express-validator');
+const { body, matchedData } = require('express-validator');
 const db = require('../db/queries');
+const { checkValidation } = require('../middleware/checkValidation');
 
 async function getPosts(req, res) {
     const posts = await db.getHomePosts(req.user.id);
@@ -8,6 +9,11 @@ async function getPosts(req, res) {
 
 async function getPost(req, res) {
     const post = await db.getPost(req.params.postId, req.user.id);
+    if (!post) {
+        return res.status(404).json({
+            message: 'Post not found.'
+        });
+    }
     return res.json(post);
 }
 
@@ -20,30 +26,37 @@ async function getPostComments(req, res) {
 const validatePost = [
     body('content').trim()
         .notEmpty().withMessage('Content cannot be empty.')
-        .isLength({ max: 1000 }).withMessage('Post must be less than 1000 characters.')
+        .isLength({ max: 1000 }).withMessage('Post cannot exceed 1000 characters.')
 ];
 
 const createPost = [
     validatePost,
+    checkValidation,
     async (req, res) => {
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            return res.status(400).render('home', {
-                title: 'Home',
-                user: req.user,
-                posts: await db.getHomePosts(req.user.id),
-                errors: errors.array()
-            });
-        }
         const { content } = matchedData(req);
         await db.createPost(req.user.id, content);
-        res.redirect('/home');
+        return res.status(201).json({
+            message: 'Post created.'
+        });
     }
 ];
+
+async function deletePost(req, res) {
+    const deleted = await db.deletePost(req.params.postId, req.user.id);
+    if (!deleted) {
+        return res.status(404).json({
+            message: 'Post not found.'
+        });
+    }
+    return res.json({
+        message: 'Post deleted.'
+    });
+}
 
 module.exports = {
     getPosts,
     getPost,
     getPostComments,
-    createPost
+    createPost,
+    deletePost
 };

@@ -1,0 +1,17 @@
+.comment-form {
+    padding: 10px;
+    border-bottom: 2px solid black;
+}
+
+.comment-form textarea {
+    padding: 10px;
+    width: 100%;
+    font: inherit;
+    resize: vertical;
+}
+
+.comment-form div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

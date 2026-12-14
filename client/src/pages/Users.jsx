@@ -6,12 +6,14 @@ import UserFeed from '../components/UserFeed';
 
 export default function Users() {
     const [users, setUsers] = useState([]);
+    const [input, setInput] = useState('');
+    const [search, setSearch] = useState('');
     const apiFetch = useApi();
 
     useEffect(() => {
         async function getUsers() {
             try {
-                const response = await apiFetch('/api/users');
+                const response = await apiFetch(`/api/users?search=${encodeURIComponent(search)}`);
 
                 if (!response) return;
 
@@ -27,13 +29,23 @@ export default function Users() {
             }
         }
         getUsers();
-    }, [apiFetch]);
+    }, [apiFetch, search]);
+
+    function handleSearch(event) {
+        event.preventDefault();
+        setSearch(input.trim());
+    }
 
     return (
         <AppLayout>
-            <form className="user-search-form">
+            <form className="user-search-form" onSubmit={handleSearch}>
                 <label htmlFor="user-search">Search User</label>
-                <input type="text" name="user-search" id="user-search" />
+                <input
+                    onChange={(event) => setInput(event.target.value)}
+                    type="text"
+                    name="user-search"
+                    id="user-search"
+                />
 
                 <button type="submit">Search</button>
             </form>

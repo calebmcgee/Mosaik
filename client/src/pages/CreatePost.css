@@ -6,11 +6,13 @@
 h1 {
     text-align: center;
 }
-.create-post-form .content input {
+.create-post-form textarea {
     padding: 10px;
     font-size: 22px;
     width: 100%;
-    text-wrap: wrap;
+    font-family: inherit;
+    min-height: 150px;
+    resize: vertical;
 }
 
 .create-post-form div {

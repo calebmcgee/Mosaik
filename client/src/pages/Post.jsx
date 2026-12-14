@@ -1,14 +1,20 @@
 import './Post.css';
 import { useState, useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import useApi from '../hooks/useApi';
 import AppLayout from '../layouts/AppLayout';
+import PostCard from '../components/PostCard';
+import CommentForm from '../components/CommentForm';
 import CommentFeed from '../components/CommentFeed';
 
 export default function Post() {
-    const [post, setPost] = useState([]);
+    const [post, setPost] = useState(null);
     const [comments, setComments] = useState([]);
+    const [error, setError] = useState('');
+    // Changing this number runs the useEffect again, which reloads the post and comments
+    const [refresh, setRefresh] = useState(0);
 
+    const navigate = useNavigate();
     const apiFetch = useApi();
     const { postId } = useParams();
 
@@ -19,11 +25,12 @@ export default function Post() {
 
                 if (!response) return;
 
-                if (!response.ok) {
-                    throw new Error('Failed to fetch post');
-                }
-
                 const data = await response.json();
+
+                if (!response.ok) {
+                    setError(data.message);
+                    return;
+                }
 
                 setPost(data);
             } catch (err) {
@@ -51,38 +58,28 @@ export default function Post() {
 
         getPost();
         getComments();
-    }, [apiFetch, postId]);
+    }, [apiFetch, postId, refresh]);
+
+    function handleRefresh() {
+        setRefresh((count) => count + 1);
+    }
 
     return (
         <AppLayout>
-            <div className="post">
-                <div>
-                    <img className="post-avatar" src={post.author_avatar} alt="PFP" />
-                </div>
+            {error && <p className="error-message">{error}</p>}
 
-                <div>
-                    <div className="post-card-header">
-                        <Link to={`/users/${post.author_id}`}>{post.author_name}</Link>
-                        <p>-</p>
-                        <p>{new Date(post.created_at).toLocaleDateString()}</p>
+            {post && (
+                <>
+                    <PostCard key={post.id} post={post} onDelete={() => navigate('/home')} />
+
+                    <div className="post-comments">
+                        <div className="post-comments-navbar">Comments</div>
+
+                        <CommentForm postId={postId} onComment={handleRefresh} />
+                        <CommentFeed comments={comments} onDelete={handleRefresh} />
                     </div>
-
-                    <div className="post-card-content">
-                        <p>{post.content}</p>
-                    </div>
-
-                    <div className="post-card-footer">
-                        <p>Likes: {post.like_count}</p>
-                        <p>Comments: {post.comment_count}</p>
-                    </div>
-                </div>
-            </div>
-
-            <div className="post-comments">
-                <div className="post-comments-navbar">Comments</div>
-
-                <CommentFeed comments={comments} />
-            </div>
+                </>
+            )}
         </AppLayout>
     );
 }

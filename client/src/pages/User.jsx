@@ -1,13 +1,14 @@
 import './User.css';
 import { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import useApi from '../hooks/useApi';
 import AppLayout from '../layouts/AppLayout';
 import Feed from '../components/Feed';
 
 export default function User() {
     const [posts, setPosts] = useState([]);
-    const [user, setUser] = useState([]);
+    const [user, setUser] = useState(null);
+    const [error, setError] = useState('');
 
     const apiFetch = useApi();
     const { userId } = useParams();
@@ -19,11 +20,12 @@ export default function User() {
 
                 if (!response) return;
 
-                if (!response.ok) {
-                    throw new Error('Failed to fetch user');
-                }
-
                 const data = await response.json();
+
+                if (!response.ok) {
+                    setError(data.message);
+                    return;
+                }
 
                 setUser(data);
             } catch (err) {
@@ -52,23 +54,59 @@ export default function User() {
         getUserPosts();
     }, [apiFetch, userId]);
 
+    async function handleFollow() {
+        setError('');
+
+        try {
+            const response = await apiFetch(`/api/relations/users/${userId}/toggleFollow`, {
+                method: 'POST'
+            });
+
+            if (!response) return;
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                setError(data.message);
+                return;
+            }
+            setUser({
+                ...user,
+                is_following: data.following,
+                follower_count: data.following ? user.follower_count + 1 : user.follower_count - 1
+            });
+        } catch {
+            setError('Connection failed, try again.');
+        }
+    }
+
+    function handleDelete(postId) {
+        setPosts(posts.filter((post) => post.id !== postId));
+    }
+
     return (
         <AppLayout>
-            <div className="user">
-                <div>
-                    <img className="user-avatar" src={user.avatar} alt="PFP" />
-                </div>
-                <div>
-                    <p>{user.first_name + 1}</p>
-                    <p>{user.username}</p>
-                    <div className="user-footer">
-                        <p>{user.following_count} Following</p>
-                        <p>{user.follower_count} Followers</p>
+            {error && <p className="error-message">{error}</p>}
+            {user && (
+                <div className="user">
+                    <div>
+                        <img className="user-avatar" src={user.avatar} alt="PFP" />
+                    </div>
+                    <div>
+                        <p>{user.first_name}</p>
+                        <p>{user.username}</p>
+                        <div className="user-footer">
+                            <Link to={`/users/${user.id}/following`}>{user.following_count} Following</Link>
+                            <Link to={`/users/${user.id}/followers`}>{user.follower_count} Followers</Link>
+                        </div>
+                        {!user.is_me && (
+                            <button onClick={handleFollow}>{user.is_following ? 'Unfollow' : 'Follow'}</button>
+                        )}
                     </div>
                 </div>
-            </div>
+            )}
             <div className="user-navbar">Posts</div>
-            <Feed posts={posts} />
+            <Feed posts={posts} onDelete={handleDelete} />
         </AppLayout>
     );
 }

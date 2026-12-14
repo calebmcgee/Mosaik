@@ -1,31 +1,39 @@
-const { body, validationResult, matchedData } = require('express-validator');
+const { body, matchedData } = require('express-validator');
 const db = require('../db/queries');
+const { checkValidation } = require('../middleware/checkValidation');
 
 // prettier-ignore
 const validateComment = [
     body('content').trim()
         .notEmpty().withMessage('Content cannot be empty.')
+        .isLength({ max: 500 }).withMessage('Comment cannot exceed 500 characters.')
 ];
 
 const postComment = [
     validateComment,
+    checkValidation,
     async (req, res) => {
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            return res.status(400).render('home', {
-                title: 'Home',
-                user: req.user,
-                posts: await db.getHomePosts(req.user.id),
-                errors: errors.array()
-            });
-        }
         const { content } = matchedData(req);
-        const postId = req.params.postId;
-        await db.createComment(req.user.id, postId, content);
-        res.redirect('/home/posts/' + postId);
+        await db.createComment(req.user.id, req.params.postId, content);
+        return res.status(201).json({
+            message: 'Comment posted.'
+        });
     }
 ];
 
+async function deleteComment(req, res) {
+    const deleted = await db.deleteComment(req.params.commentId, req.user.id);
+    if (!deleted) {
+        return res.status(404).json({
+            message: 'Comment not found.'
+        });
+    }
+    return res.json({
+        message: 'Comment deleted.'
+    });
+}
+
 module.exports = {
-    postComment
+    postComment,
+    deleteComment
 };
