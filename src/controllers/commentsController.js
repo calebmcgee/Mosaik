@@ -2,7 +2,6 @@ const { body, matchedData } = require('express-validator');
 const db = require('../db/queries');
 const { checkValidation } = require('../middleware/checkValidation');
 
-// prettier-ignore
 const validateComment = [
     body('content').trim()
         .notEmpty().withMessage('Content cannot be empty.')

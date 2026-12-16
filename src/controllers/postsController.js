@@ -22,7 +22,6 @@ async function getPostComments(req, res) {
     return res.json(comments);
 }
 
-// prettier-ignore
 const validatePost = [
     body('content').trim()
         .notEmpty().withMessage('Content cannot be empty.')

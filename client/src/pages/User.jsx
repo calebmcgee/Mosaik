@@ -93,16 +93,23 @@ export default function User() {
                         <img className="user-avatar" src={user.avatar} alt="PFP" />
                     </div>
                     <div>
-                        <p>{user.first_name}</p>
-                        <p>{user.username}</p>
+                        <h2>
+                            {user.first_name} {user.last_name}
+                        </h2>
+                        <p className="user-username">@{user.username}</p>
                         <div className="user-footer">
                             <Link to={`/users/${user.id}/following`}>{user.following_count} Following</Link>
                             <Link to={`/users/${user.id}/followers`}>{user.follower_count} Followers</Link>
                         </div>
-                        {!user.is_me && (
-                            <button onClick={handleFollow}>{user.is_following ? 'Unfollow' : 'Follow'}</button>
-                        )}
                     </div>
+                    {!user.is_me && (
+                        <button
+                            className={user.is_following ? 'user-follow following' : 'user-follow'}
+                            onClick={handleFollow}
+                        >
+                            {user.is_following ? 'Unfollow' : 'Follow'}
+                        </button>
+                    )}
                 </div>
             )}
             <div className="user-navbar">Posts</div>

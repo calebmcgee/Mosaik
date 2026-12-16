@@ -81,11 +81,22 @@ export default function PostCard({ post, onDelete }) {
                     <p>{post.content}</p>
                 </div>
                 <div className="post-card-footer">
-                    <button className={liked ? 'liked' : ''} aria-pressed={liked} onClick={handleLike}>
-                        Likes: {likeCount}
+                    <button
+                        className={liked ? 'card-button liked' : 'card-button'}
+                        aria-label="Like"
+                        aria-pressed={liked}
+                        onClick={handleLike}
+                    >
+                        <i className={liked ? 'fa-solid fa-heart' : 'fa-regular fa-heart'}></i> {likeCount}
                     </button>
-                    <p>Comments: {post.comment_count}</p>
-                    {post.is_author && <button onClick={handleDelete}>Delete</button>}
+                    <p aria-label={post.comment_count + ' comments'}>
+                        <i className="fa-regular fa-comment"></i> {post.comment_count}
+                    </p>
+                    {post.is_author && (
+                        <button className="card-button post-card-delete" onClick={handleDelete}>
+                            <i className="fa-solid fa-trash"></i> Delete
+                        </button>
+                    )}
                 </div>
                 {error && <p className="error-message">{error}</p>}
             </div>

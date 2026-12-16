@@ -1,29 +1,39 @@
-.user-profile-avatar {
-    margin: 0px 10px;
-    height: 150px;
-    width: 150px;
-    border-radius: 10px;
+.user-profile {
+    background-color: var(--tile);
+    border-radius: var(--radius);
+    padding: 20px;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
 }
 
-.user-profile {
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
+.user-profile-avatar {
+    display: block;
+    height: 120px;
+    width: 120px;
+    border-radius: var(--radius);
+}
+
+.user-profile-username {
+    color: var(--muted);
 }
 
 .user-profile-footer {
+    padding-top: 10px;
+
     display: flex;
     gap: 20px;
 }
 
-.user-profile-navbar {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-bottom: 2px solid black;
-    padding: 10px 0px;
+.user-profile-footer a:hover {
+    text-decoration: underline;
 }
 
-.user-profile-navbar:hover {
-    background-color: grey;
+.user-profile-navbar {
+    background-color: var(--tile);
+    border-radius: var(--radius);
+    padding: 12px 20px;
+    font-weight: 700;
 }

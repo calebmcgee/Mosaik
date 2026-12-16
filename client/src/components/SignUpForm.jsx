@@ -93,7 +93,7 @@ export default function SignUpForm({ onSignUp }) {
                 />
             </label>
 
-            {error && <p className="signup-error-message">{error}</p>}
+            {error && <p className="error-message">{error}</p>}
 
             <button type="submit">Sign Up</button>
         </form>

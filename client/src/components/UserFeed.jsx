@@ -7,5 +7,10 @@ export default function UserFeed({ users }) {
             <UserCard user={user} />
         </li>
     ));
-    return <ul className="user-feed">{userList}</ul>;
+    return (
+        <ul className="user-feed">
+            {userList}
+            <li className="user-feed-bottom">No Remaining Users</li>
+        </ul>
+    );
 }

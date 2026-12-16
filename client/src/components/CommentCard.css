@@ -1,27 +1,48 @@
 .comment-card {
-    text-decoration: none;
-    color: inherit;
-    padding: 10px;
+    padding: 15px 20px;
+
     display: grid;
-    grid-template-columns: 100px 1fr;
+    grid-template-columns: auto 1fr;
+    gap: 15px;
 }
 
 .comment-card-avatar {
-    height: 50px;
-    width: 50px;
+    height: 40px;
+    width: 40px;
     border-radius: 10px;
 }
 
 .comment-card-header {
+    color: var(--muted);
+
     display: flex;
-    gap: 20px;
+    gap: 8px;
+}
+
+.comment-card-header a {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.comment-card-header a:hover {
+    text-decoration: underline;
 }
 
 .comment-card-content {
-    padding: 10px 0px;
+    padding: 5px 0px 10px 0px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
 }
 
 .comment-card-footer {
+    color: var(--muted);
+    margin-left: -10px;
+
     display: flex;
-    justify-content: space-around;
+    align-items: center;
+    gap: 15px;
+}
+
+.comment-card-delete {
+    margin-left: auto;
 }

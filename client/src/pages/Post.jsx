@@ -11,7 +11,6 @@ export default function Post() {
     const [post, setPost] = useState(null);
     const [comments, setComments] = useState([]);
     const [error, setError] = useState('');
-    // Changing this number runs the useEffect again, which reloads the post and comments
     const [refresh, setRefresh] = useState(0);
 
     const navigate = useNavigate();

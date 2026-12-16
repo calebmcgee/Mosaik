@@ -58,7 +58,7 @@ export default function LoginForm() {
                 />
             </label>
 
-            {error && <p className="login-error-message">{error}</p>}
+            {error && <p className="error-message">{error}</p>}
 
             <button type="submit">Login</button>
         </form>

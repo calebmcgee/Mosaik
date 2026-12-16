@@ -1,29 +1,48 @@
-.user-avatar {
-    margin: 0px 10px;
-    height: 150px;
-    width: 150px;
-    border-radius: 10px;
+.user {
+    background-color: var(--tile);
+    border-radius: var(--radius);
+    padding: 20px;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
 }
 
-.user {
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
+.user-avatar {
+    display: block;
+    height: 120px;
+    width: 120px;
+    border-radius: var(--radius);
+}
+
+.user-username {
+    color: var(--muted);
 }
 
 .user-footer {
+    padding-top: 10px;
+
     display: flex;
     gap: 20px;
 }
 
-.user-navbar {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-bottom: 2px solid black;
-    padding: 10px 0px;
+.user-footer a:hover {
+    text-decoration: underline;
 }
 
-.user-navbar:hover {
-    background-color: grey;
+.user-navbar {
+    background-color: var(--tile);
+    border-radius: var(--radius);
+    padding: 12px 20px;
+    font-weight: 700;
+}
+
+.user-follow {
+    margin-left: auto;
+}
+
+.user-follow.following {
+    background-color: var(--soft);
+    color: var(--text);
 }

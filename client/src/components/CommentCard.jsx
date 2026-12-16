@@ -75,10 +75,19 @@ export default function CommentCard({ comment, onDelete }) {
                 </div>
 
                 <div className="comment-card-footer">
-                    <button className={liked ? 'liked' : ''} aria-pressed={liked} onClick={handleLike}>
-                        Likes: {likeCount}
+                    <button
+                        className={liked ? 'card-button liked' : 'card-button'}
+                        aria-label="Like"
+                        aria-pressed={liked}
+                        onClick={handleLike}
+                    >
+                        <i className={liked ? 'fa-solid fa-heart' : 'fa-regular fa-heart'}></i> {likeCount}
                     </button>
-                    {comment.is_author && <button onClick={handleDelete}>Delete</button>}
+                    {comment.is_author && (
+                        <button className="card-button comment-card-delete" onClick={handleDelete}>
+                            <i className="fa-solid fa-trash"></i> Delete
+                        </button>
+                    )}
                 </div>
                 {error && <p className="error-message">{error}</p>}
             </div>

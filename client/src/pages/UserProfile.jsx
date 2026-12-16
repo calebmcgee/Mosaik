@@ -63,8 +63,10 @@ export default function UserProfile() {
                         <img className="user-profile-avatar" src={user.avatar} alt="PFP" />
                     </div>
                     <div>
-                        <p>{user.first_name}</p>
-                        <p>{user.username}</p>
+                        <h2>
+                            {user.first_name} {user.last_name}
+                        </h2>
+                        <p className="user-profile-username">@{user.username}</p>
                         <div className="user-profile-footer">
                             <Link to={`/users/${user.id}/following`}>{user.following_count} Following</Link>
                             <Link to={`/users/${user.id}/followers`}>{user.follower_count} Followers</Link>

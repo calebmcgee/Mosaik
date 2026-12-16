@@ -6,7 +6,6 @@ const { checkValidation } = require('../middleware/checkValidation');
 
 /* LOGIN */
 
-// prettier-ignore
 const validateLogin = [
     body('username').trim()
         .notEmpty().withMessage('Must enter username.'),
@@ -58,7 +57,6 @@ async function logout(req, res, next) {
 
 /* SIGN UP */
 
-// prettier-ignore
 const validateSignUp = [
     body('firstName').trim()
         .notEmpty().withMessage('Must enter first name.')
@@ -88,7 +86,6 @@ const postSignUp = [
                 message: 'Account created.'
             });
         } catch (err) {
-            // 23505 is the postgres error code for a unique constraint (username taken)
             if (err.code === '23505') {
                 return res.status(409).json({
                     message: 'Username already taken.'

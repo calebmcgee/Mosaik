@@ -6,7 +6,7 @@ export default function UserCard({ user }) {
         <div className="user-card">
             <img className="user-card-avatar" src={user.avatar} alt="PFP" />
             <Link to={`/users/${user.id}`}>{user.username}</Link>
-            <p>Followers: {user.follower_count}</p>
+            <p>{user.follower_count} Followers</p>
         </div>
     );
 }

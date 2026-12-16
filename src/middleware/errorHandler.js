@@ -1,7 +1,5 @@
-// Postgres codes for a row that doesn't exist, an id that isn't a number, and an id that is too large
 const notFoundCodes = ['23503', '22P02', '22003'];
 
-// Express only treats this as an error handler if it has all 4 parameters
 const errorHandler = (err, req, res, next) => {
     if (res.headersSent) {
         return next(err);

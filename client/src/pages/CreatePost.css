@@ -1,33 +1,26 @@
 .create-post-form {
-    padding: 20px 20px;
+    background-color: var(--tile);
+    border-radius: var(--radius);
+    padding: 20px;
+
     display: flex;
     flex-direction: column;
+    gap: 15px;
 }
-h1 {
-    text-align: center;
-}
+
 .create-post-form textarea {
-    padding: 10px;
-    font-size: 22px;
-    width: 100%;
-    font-family: inherit;
-    min-height: 150px;
+    min-height: 180px;
+    padding: 15px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 18px;
     resize: vertical;
 }
 
 .create-post-form div {
-    padding: 10px 0px;
+    color: var(--muted);
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-}
-
-.create-post-form button {
-    background-color: white;
-    padding: 10px;
-    border: 1px solid black;
-}
-
-.create-post-form button:hover {
-    background-color: lime;
 }

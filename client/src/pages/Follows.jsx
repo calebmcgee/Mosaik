@@ -5,7 +5,6 @@ import useApi from '../hooks/useApi';
 import AppLayout from '../layouts/AppLayout';
 import UserFeed from '../components/UserFeed';
 
-// type is either 'followers' or 'following'
 export default function Follows({ type }) {
     const [users, setUsers] = useState([]);
 

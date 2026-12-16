@@ -1,6 +1,22 @@
 .user-search-form {
-    padding: 10px;
-    border-bottom: 2px solid black;
+    background-color: var(--tile);
+    border-radius: var(--radius);
+    padding: 15px 20px;
+
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 10px;
+}
+
+.user-search-form label {
+    font-weight: 700;
+}
+
+.user-search-form input {
+    flex: 1;
+    min-width: 0px;
+    padding: 9px 15px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
 }

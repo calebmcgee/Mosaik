@@ -112,7 +112,6 @@ async function seedFollows() {
     }
 }
 async function seed() {
-    // Seeding twice would repeat every post and comment
     const { rows } = await pool.query('SELECT id FROM posts LIMIT 1');
     if (rows.length > 0) {
         console.log('Database already has posts, skipping seed.');

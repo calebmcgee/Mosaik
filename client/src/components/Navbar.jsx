@@ -30,28 +30,35 @@ export default function Navbar() {
             <ul>
                 <li>
                     <NavLink to="/home" className={({ isActive }) => (isActive ? 'active-navbar-link' : '')}>
+                        <i className="fa-solid fa-house"></i>
                         Home
                     </NavLink>
                 </li>
                 <li>
                     <NavLink to="/users" className={({ isActive }) => (isActive ? 'active-navbar-link' : '')}>
+                        <i className="fa-solid fa-users"></i>
                         Users
                     </NavLink>
                 </li>
                 <li>
                     <NavLink to="/profile" className={({ isActive }) => (isActive ? 'active-navbar-link' : '')}>
+                        <i className="fa-solid fa-user"></i>
                         Profile
                     </NavLink>
                 </li>
                 <li>
                     <NavLink to="/create" className={({ isActive }) => (isActive ? 'active-navbar-link' : '')}>
+                        <i className="fa-solid fa-plus"></i>
                         Create
                     </NavLink>
                 </li>
-                <li>
-                    <button onClick={handleLogout}>Logout</button>
+                <li className="navbar-logout">
+                    {error && <p className="error-message">{error}</p>}
+                    <button onClick={handleLogout}>
+                        <i className="fa-solid fa-right-from-bracket"></i>
+                        Logout
+                    </button>
                 </li>
-                {error && <p className="error-message">{error}</p>}
             </ul>
         </nav>
     );

@@ -1,15 +1,13 @@
 .feed {
-    background-color: black;
     list-style-type: none;
+
     display: flex;
     flex-direction: column;
-    gap: 2px;
-}
-
-.feed li {
-    background-color: white;
+    gap: var(--gap);
 }
 
 .feed-bottom {
+    color: var(--muted);
+    padding: 15px;
     text-align: center;
 }

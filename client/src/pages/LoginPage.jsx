@@ -20,7 +20,7 @@ export default function LoginPage() {
     return (
         <div className="login-page-container">
             <div className="login-page-form-container">
-                {message && <p>{message}</p>}
+                {message && <p className="login-page-message">{message}</p>}
                 {isLogin ? <LoginForm /> : <SignUpForm onSignUp={handleSignUp} />}
 
                 <span>
@@ -28,7 +28,8 @@ export default function LoginPage() {
                     <button onClick={toggleForm}>{isLogin ? 'Sign Up' : 'Login'}</button>
                 </span>
             </div>
-            <div>
+            <div className="login-page-title">
+                <img src="/logo.svg" alt="" />
                 <h1>Mosaik</h1>
                 <h2>A World Pieced by Perspectives</h2>
             </div>

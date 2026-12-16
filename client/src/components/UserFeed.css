@@ -1,7 +1,13 @@
 .user-feed {
-    background-color: black;
     list-style-type: none;
+
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--gap);
+}
+
+.user-feed-bottom {
+    color: var(--muted);
+    padding: 15px;
+    text-align: center;
 }

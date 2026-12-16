@@ -1,14 +1,33 @@
 .user-card {
-    background-color: white;
-    padding: 20px;
+    background-color: var(--tile);
+    border-radius: var(--radius);
+    padding: 15px 20px;
+    transition: background-color 0.2s;
 
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 15px;
+}
+
+.user-card:hover {
+    background-color: var(--tile-hover);
 }
 
 .user-card-avatar {
     height: 50px;
     width: 50px;
     border-radius: 10px;
+}
+
+.user-card a {
+    font-weight: 700;
+}
+
+.user-card a:hover {
+    text-decoration: underline;
+}
+
+.user-card p {
+    color: var(--muted);
+    margin-left: auto;
 }
