@@ -2,7 +2,6 @@ node_modules
 dist
 package-lock.json
 src/db/seed-content.json
-src/views
 src/db/queries.js
 src/controllers/loginController.js
 src/controllers/postsController.js

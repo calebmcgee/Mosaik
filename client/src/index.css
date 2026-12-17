@@ -1,7 +1,7 @@
 :root {
-    --grout: #eff3f4;
-    --tile: #ffffff;
-    --tile-hover: #f7f9f9;
+    --bg: #eff3f4;
+    --card: #ffffff;
+    --card-hover: #f7f9f9;
     --text: #0f1419;
     --muted: #536471;
     --line: #cfd9de;
@@ -18,9 +18,9 @@
 }
 
 [data-theme='dark'] {
-    --grout: #000000;
-    --tile: #16181c;
-    --tile-hover: #1d1f23;
+    --bg: #000000;
+    --card: #16181c;
+    --card-hover: #1d1f23;
     --text: #e7e9ea;
     --muted: #8b98a5;
     --line: #2f3336;
@@ -41,7 +41,7 @@
 }
 
 body {
-    background-color: var(--grout);
+    background-color: var(--bg);
     color: var(--text);
     font-family:
         system-ui,

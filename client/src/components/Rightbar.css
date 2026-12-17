@@ -1,5 +1,5 @@
 .rightbar {
-    background-color: var(--tile);
+    background-color: var(--card);
     border-radius: var(--radius);
     color: var(--line);
     font-size: min(14dvh, 200px);

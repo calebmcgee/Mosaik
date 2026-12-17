@@ -1,5 +1,5 @@
 .user {
-    background-color: var(--tile);
+    background-color: var(--card);
     border-radius: var(--radius);
     padding: 20px;
 
@@ -32,7 +32,7 @@
 }
 
 .user-navbar {
-    background-color: var(--tile);
+    background-color: var(--card);
     border-radius: var(--radius);
     padding: 12px 20px;
     font-weight: 700;

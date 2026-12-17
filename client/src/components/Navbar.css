@@ -1,5 +1,5 @@
 .navbar {
-    background-color: var(--tile);
+    background-color: var(--card);
     border-radius: var(--radius);
     padding: 10px;
 }
@@ -39,7 +39,7 @@
 
 .navbar a:hover,
 .navbar button:hover {
-    background-color: var(--tile-hover);
+    background-color: var(--card-hover);
     color: var(--text);
 }
 

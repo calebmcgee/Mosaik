@@ -8,7 +8,7 @@
 }
 
 .login-page-container > * {
-    background-color: var(--tile);
+    background-color: var(--card);
     border-radius: var(--radius);
     padding: 40px;
 

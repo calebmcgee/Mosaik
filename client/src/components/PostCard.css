@@ -48,14 +48,14 @@
 }
 
 .post-card {
-    background-color: var(--tile);
+    background-color: var(--card);
     border-radius: var(--radius);
     cursor: pointer;
     transition: background-color 0.2s;
 }
 
 .post-card:hover {
-    background-color: var(--tile-hover);
+    background-color: var(--card-hover);
 }
 
 .post-card-content {

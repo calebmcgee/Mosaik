@@ -32,3 +32,13 @@
     outline: none;
     font-size: 16px;
 }
+
+.login-form .guest-button {
+    background-color: transparent;
+    color: var(--text);
+    border: 1px solid var(--line);
+}
+
+.login-form .guest-button:hover {
+    background-color: var(--card-hover);
+}

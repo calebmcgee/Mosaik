@@ -8,8 +8,7 @@ export default function LoginForm() {
     const [error, setError] = useState('');
     const navigate = useNavigate();
 
-    async function handleSubmit(event) {
-        event.preventDefault();
+    async function login(loginUsername, loginPassword) {
         setError('');
 
         try {
@@ -19,7 +18,7 @@ export default function LoginForm() {
                     'Content-Type': 'application/json'
                 },
                 credentials: 'include',
-                body: JSON.stringify({ username, password })
+                body: JSON.stringify({ username: loginUsername, password: loginPassword })
             });
 
             const data = await response.json();
@@ -32,6 +31,15 @@ export default function LoginForm() {
         } catch {
             setError('Connection failed, try again.');
         }
+    }
+
+    function handleSubmit(event) {
+        event.preventDefault();
+        login(username, password);
+    }
+
+    function handleGuest() {
+        login('guest', 'Password123!');
     }
 
     return (
@@ -61,6 +69,9 @@ export default function LoginForm() {
             {error && <p className="error-message">{error}</p>}
 
             <button type="submit">Login</button>
+            <button className="guest-button" type="button" onClick={handleGuest}>
+                Continue as Guest
+            </button>
         </form>
     );
 }

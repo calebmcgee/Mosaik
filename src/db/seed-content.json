@@ -119,6 +119,12 @@
       "last_name": "Chen",
       "username": "mayac",
       "password": "Password123!"
+    },
+    {
+      "first_name": "Guest",
+      "last_name": "Guest",
+      "username": "guest",
+      "password": "Password123!"
     }
   ],
   "posts": [
