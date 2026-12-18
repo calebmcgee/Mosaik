@@ -23,32 +23,3 @@ Use **Continue as Guest** on the login page to try it without making an account.
 
 The app started with EJS templates, then I moved the frontend to React and turned the Express routes into a JSON API.
 
-## Running Locally
-
-1. Clone the repo and install packages
-
-```bash
-npm install
-cd client && npm install
-```
-
-2. Create a `.env` file in the root folder
-
-```
-DATABASE_URL=your_postgres_url
-SESSION_SECRET=any_random_string
-```
-
-3. Create the tables and add the sample data
-
-```bash
-npm run dbsetup
-node src/db/seed.js
-```
-
-4. Start the server and the client in two terminals
-
-```bash
-npm run dev
-cd client && npm run dev
-```
